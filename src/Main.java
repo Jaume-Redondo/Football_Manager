@@ -3,5 +3,5 @@ public class Main {
         System.out.println("Welcome to Football Manager");
         System.out.println("Messi");
         System.out.println("Holaxxx");
-        }
     }
+}

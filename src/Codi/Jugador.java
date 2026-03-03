@@ -1,4 +1,8 @@
-public class Jugador extends Persona{
+package Codi;
+
+import java.util.Random;
+
+public class Jugador extends Persona {
     private int dorsal;
     private String posicio;
     private int puntuacio;
@@ -36,5 +40,25 @@ public class Jugador extends Persona{
         this.puntuacio = puntuacio;
     }
 
-
+    public void canviarDePosicio(){
+        Random rand = new Random();
+        int numero = rand.nextInt(100);
+        if(numero<4){
+            numero = rand.nextInt(4);
+            switch(numero){
+                case 0:
+                    this.setPosicio("POR");
+                    break;
+                case 1:
+                    this.setPosicio("DEF");
+                    break;
+                case 2:
+                    this.setPosicio("MIG");
+                    break;
+                case 3:
+                    this.setPosicio("DAV");
+                    break;
+            }
+        }
+    }
 }

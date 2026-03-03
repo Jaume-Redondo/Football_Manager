@@ -1,3 +1,5 @@
+package Codi;
+
 public class Persona {
     protected String nom_persona;
     protected String cognom;

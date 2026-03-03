@@ -1,3 +1,5 @@
+package Codi;
+
 public class Entrenador extends Persona {
     private int tornejos_guanyats;
     private boolean seleccionador_nacional;

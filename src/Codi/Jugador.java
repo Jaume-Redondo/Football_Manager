@@ -1,4 +1,6 @@
-public class Jugador extends Persona{
+package Codi;
+
+public class Jugador extends Persona {
     private int dorsal;
     private String posicio;
     private int puntuacio;

@@ -55,5 +55,7 @@ public class Persona {
         this.sou_anual = sou_anual;
     }
 
-
+    public void entrenar(){
+        double motivacio = getMotivacio() + 0.2;
+    };
 }

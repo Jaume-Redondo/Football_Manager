@@ -2,8 +2,6 @@ package Codi;
 
 import java.util.ArrayList;
 import java.util.Scanner;
-import java.util.HashMap;
-import java.util.Map;
 
 public class Equips {
     private String nom_equip;
@@ -15,10 +13,7 @@ public class Equips {
     private ArrayList<Jugador> jugadors;
     private Entrenador entrenador;
 
-    HashMap<String,Integer> taula = new HashMap<>();
-
-    public Equips() {
-    }
+    public Equips(){}
 
     public Equips(String nom_equip, int any_fundacio, String ciutat, String nom_estadi, int motivacio, String nom_president) {
         this.nom_equip = nom_equip;
@@ -92,9 +87,7 @@ public class Equips {
         System.out.println("Com es diu el nou president?");
         nom_president = sc.nextLine();
     }
-
     public void destituirEntrenador(){
-        // No se puede hacer hasta tener lo de añadir entrenadores por el HashMap
 
     }
 }

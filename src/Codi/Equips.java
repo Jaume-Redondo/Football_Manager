@@ -13,8 +13,7 @@ public class Equips {
     private ArrayList<Jugador> jugadors;
     private Entrenador entrenador;
 
-    public Equips() {
-    }
+    public Equips(){}
 
     public Equips(String nom_equip, int any_fundacio, String ciutat, String nom_estadi, int motivacio, String nom_president) {
         this.nom_equip = nom_equip;

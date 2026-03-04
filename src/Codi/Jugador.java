@@ -7,9 +7,9 @@ public class Jugador extends Persona {
     private String posicio;
     private int puntuacio;
 
-    public Jugador(){};
+    public Jugador() {}
 
-    public Jugador(String nom_persona, String cognom, int motivacio, int data_naixement, int sou_anual, int dorsal, String posicio, int puntuacio) {
+    public Jugador (String nom_persona, String cognom, int motivacio, int data_naixement, int sou_anual, int dorsal, String posicio, int puntuacio) {
         super(nom_persona, cognom, motivacio, data_naixement, sou_anual);
         this.dorsal = dorsal;
         this.posicio = posicio;

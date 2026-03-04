@@ -7,7 +7,6 @@ import java.util.ArrayList;
 
 public class Mercat {
 
-
     String[] mercat = carregarMercat();
 
     private static String[] carregarMercat() {

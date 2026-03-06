@@ -44,16 +44,15 @@ public class Jugador extends Persona {
 
     @Override
     public String toString() {
-        return "Jugador{" +
-                "dorsal=" + dorsal +
-                ", posicio='" + posicio + '\'' +
-                ", qualitat=" + qualitat +
-                ", sou_anual=" + sou_anual +
-                ", motivacio=" + motivacio +
-                ", data_naixement=" + data_naixement +
-                ", cognom='" + cognom + '\'' +
-                ", nom_persona='" + nom_persona + '\'' +
-                '}';
+        return "Jugador: " +
+                "Nom = " + nom_persona +
+                ", Cognom = " + cognom +
+                ", Data de naixement = " + data_naixement +
+                ", Motivacio = " + motivacio +
+                ", Sou anual = " + sou_anual +
+                ", Dorsal = " + dorsal +
+                ", Posicio = " + posicio +
+                ", Qualitat = " + qualitat;
     }
 
     public void canviarDePosicio(){

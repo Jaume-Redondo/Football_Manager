@@ -1,18 +1,17 @@
 package Codi;
 
 import java.time.LocalDate;
+import java.util.Random;
 import java.util.Scanner;
 import java.util.Date;
-import java.util.Random;
 
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        Random rand = new Random();
         String login = "";
         boolean sortir = true;
 
-        login = tipusLogin(login, sc);
+        login = tipusLogin(login);
 
         do {
             menu(login);
@@ -30,31 +29,7 @@ public class Main {
                     case 2:
                         return;
                     case 3:
-                        System.out.println("Alta de jugador ");
-                        sc.nextLine();
-                        System.out.println("Nom del jugador ");
-                        String nom = sc.nextLine();
-                        System.out.println("Cognom del jugador ");
-                        String cognom = sc.nextLine();
-                        System.out.println("Dia de naixement del jugador ");
-                        int dia = sc.nextInt();
-                        System.out.println("Mes de naixement del jugador");
-                        int mes = sc.nextInt();
-                        System.out.println("Any de naixement del jugador");
-                        int any= sc.nextInt();
-                        LocalDate data_naixement = LocalDate.of(any,mes,dia);
-                        System.out.println("Sou anual (numero sencer)");
-                        int sou_anual = sc.nextInt();
-                        System.out.println("Dorsal del jugador ");
-                        int dorsal = sc.nextInt();
-                        System.out.println("Posicio del jugador ");
-                        String posicio = sc.nextLine();
-                        int motivacio = rand.nextInt(10)+50;
-                        int qualitat = rand.nextInt(71)+30;
-                        Jugador jugador = new Jugador(nom,cognom,motivacio,data_naixement,sou_anual,dorsal,posicio,qualitat);
-                        System.out.println(jugador);
-
-                        return;
+                        altaPersona();
                     case 4:
                         return;
                     case 5:
@@ -88,7 +63,8 @@ public class Main {
 
 
 
-    private static String tipusLogin(String login, Scanner sc) {
+    private static String tipusLogin(String login) {
+        Scanner sc = new Scanner(System.in);
         while (!login.equalsIgnoreCase("gestor") && !login.equalsIgnoreCase("admin")) {
 
             System.out.println("Hola! Escull que tipus d'usuaris vols (admin o gestor)");
@@ -127,5 +103,54 @@ public class Main {
         }
     }
 
+    private static void altaPersona() {
+        Scanner sc = new Scanner(System.in);
+        Random rand = new Random();
+
+        String opcio = "";
+
+        while (!opcio.equalsIgnoreCase("jugador") && !opcio.equalsIgnoreCase("entrenador")) {
+
+            System.out.println("Vols donar d'altra un jugador o un entrenador? ");
+            opcio = sc.nextLine();
+        }
+        opcio = opcio.toLowerCase();
+
+        System.out.println("Nom "+ opcio);
+        String nom = sc.nextLine();
+        System.out.println("Cognom "+ opcio);
+        String cognom = sc.nextLine();
+        System.out.println("Dia de naixement "+ opcio);
+        int dia = sc.nextInt();
+        System.out.println("Mes de naixement "+ opcio);
+        int mes = sc.nextInt();
+        System.out.println("Any de naixement "+ opcio);
+        int any= sc.nextInt();
+        LocalDate data_naixement = LocalDate.of(any,mes,dia);
+        System.out.println("Sou anual (numero sencer)");
+        int sou_anual = sc.nextInt();
+        int motivacio = 5;
+
+        if (opcio.equalsIgnoreCase("jugador")) {
+            System.out.println("Dorsal jugador ");
+            int dorsal = sc.nextInt();
+            sc.nextLine();
+            System.out.println("Posició jugador (POR, DEF, MIG, DAV) ");
+            String posicio = sc.nextLine();
+            int qualitat = rand.nextInt(71) + 30;
+
+            Jugador jugador = new Jugador(nom,cognom,motivacio,data_naixement,sou_anual,dorsal,posicio,qualitat);
+            System.out.println(jugador);
+
+        } else {
+            System.out.println("Quants tornejos ha guanyat?");
+            int tornejos = sc.nextInt();
+            System.out.println("Es seleccionador nacional?");
+            boolean seleccionador_nacional = sc.nextBoolean();
+
+            Entrenador entrenador = new Entrenador(nom,cognom,motivacio,data_naixement,sou_anual,tornejos,seleccionador_nacional);
+            System.out.println(entrenador);
+        }
+    }
 
 }

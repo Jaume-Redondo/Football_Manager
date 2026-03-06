@@ -30,6 +30,19 @@ public class Entrenador extends Persona {
         this.seleccionador_nacional = seleccionador_nacional;
     }
 
+    @Override
+    public String toString() {
+        return "Entrenador: " +
+                "Nom = " + nom_persona +
+                ", Cognom = " + cognom +
+                ", Data de naixement = " + data_naixement +
+                ", Motivacio = " + motivacio +
+                ", Sou anual = " + sou_anual +
+                ", Tornejos guanyats = " + tornejos_guanyats +
+                ", Es sellecionador nacional? = " + seleccionador_nacional;
+    }
+
+
     public void incrementarSou (){
         this.sou_anual = (int) (sou_anual + (sou_anual*(0.5/100)));
     }

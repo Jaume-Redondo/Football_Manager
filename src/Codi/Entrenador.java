@@ -36,10 +36,10 @@ public class Entrenador extends Persona {
                 "Nom = " + nom_persona +
                 ", Cognom = " + cognom +
                 ", Data de naixement = " + data_naixement +
-                ", Motivacio = " + motivacio +
+                ", Motivació = " + motivacio +
                 ", Sou anual = " + sou_anual +
                 ", Tornejos guanyats = " + tornejos_guanyats +
-                ", Es sellecionador nacional? = " + seleccionador_nacional;
+                ", Es selecionador nacional? = " + seleccionador_nacional;
     }
 
 

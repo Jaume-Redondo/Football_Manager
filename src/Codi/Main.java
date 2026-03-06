@@ -1,5 +1,8 @@
 package Codi;
 
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.Random;
 import java.util.Scanner;
@@ -111,7 +114,7 @@ public class Main {
 
         while (!opcio.equalsIgnoreCase("jugador") && !opcio.equalsIgnoreCase("entrenador")) {
 
-            System.out.println("Vols donar d'altra un jugador o un entrenador? ");
+            System.out.println("Vols donar d'alta un jugador o un entrenador? ");
             opcio = sc.nextLine();
         }
         opcio = opcio.toLowerCase();
@@ -140,6 +143,14 @@ public class Main {
             int qualitat = rand.nextInt(71) + 30;
 
             Jugador jugador = new Jugador(nom,cognom,motivacio,data_naixement,sou_anual,dorsal,posicio,qualitat);
+
+            // ESTO ES PARA METERLO EN MERCADO DE FIXAJES PERO FALTA RETOCAR
+            try (BufferedWriter bw = new BufferedWriter(new FileWriter("src/Informacio/mercat_fitxatges.csv", true))) {
+                bw.write(jugador.toString()); // HAY QUE CAMBIAR EL JUGADOR.TOSTRING A UN STRING CON TODOS LOS DATOS
+                bw.newLine();
+            } catch (IOException _) {
+            }
+
             System.out.println(jugador);
 
         } else {

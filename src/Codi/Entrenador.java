@@ -1,12 +1,14 @@
 package Codi;
 
+import java.time.LocalDate;
+
 public class Entrenador extends Persona {
     private int tornejos_guanyats;
     private boolean seleccionador_nacional;
 
     public Entrenador(){};
 
-    public Entrenador(String nom_persona, String cognom, int motivacio, int data_naixement, int sou_anual, int tornejos_guanyats, boolean seleccionador_nacional) {
+    public Entrenador(String nom_persona, String cognom, int motivacio, LocalDate data_naixement, int sou_anual, int tornejos_guanyats, boolean seleccionador_nacional) {
         super(nom_persona, cognom, motivacio, data_naixement, sou_anual);
         this.tornejos_guanyats = tornejos_guanyats;
         this.seleccionador_nacional = seleccionador_nacional;

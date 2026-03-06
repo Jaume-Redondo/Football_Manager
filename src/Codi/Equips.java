@@ -76,7 +76,7 @@ public class Equips {
         double mitjana = 0;
 
         for (Jugador jugador: jugadors){
-            mitjana += jugador.getPuntuacio();
+            mitjana += jugador.getQualitat();
         }
 
         return mitjana / jugadors.size();
@@ -87,6 +87,7 @@ public class Equips {
         System.out.println("Com es diu el nou president?");
         nom_president = sc.nextLine();
     }
+
     public void destituirEntrenador(){
 
     }

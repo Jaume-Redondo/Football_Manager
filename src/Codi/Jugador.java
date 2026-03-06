@@ -1,19 +1,21 @@
 package Codi;
 
 import java.util.Random;
+import java.util.Scanner;
+import java.time.LocalDate;
 
 public class Jugador extends Persona {
     private int dorsal;
     private String posicio;
-    private int puntuacio;
+    private int qualitat;
 
     public Jugador() {}
 
-    public Jugador (String nom_persona, String cognom, int motivacio, int data_naixement, int sou_anual, int dorsal, String posicio, int puntuacio) {
+    public Jugador (String nom_persona, String cognom, int motivacio, LocalDate data_naixement, int sou_anual, int dorsal, String posicio, int qualitat) {
         super(nom_persona, cognom, motivacio, data_naixement, sou_anual);
         this.dorsal = dorsal;
         this.posicio = posicio;
-        this.puntuacio = puntuacio;
+        this.qualitat = qualitat;
     }
 
     public int getDorsal() {
@@ -32,12 +34,26 @@ public class Jugador extends Persona {
         this.posicio = posicio;
     }
 
-    public int getPuntuacio() {
-        return puntuacio;
+    public int getQualitat() {
+        return qualitat;
     }
 
-    public void setPuntuacio(int puntuacio) {
-        this.puntuacio = puntuacio;
+    public void setQualitat(int qualitat) {
+        this.qualitat = qualitat;
+    }
+
+    @Override
+    public String toString() {
+        return "Jugador{" +
+                "dorsal=" + dorsal +
+                ", posicio='" + posicio + '\'' +
+                ", qualitat=" + qualitat +
+                ", sou_anual=" + sou_anual +
+                ", motivacio=" + motivacio +
+                ", data_naixement=" + data_naixement +
+                ", cognom='" + cognom + '\'' +
+                ", nom_persona='" + nom_persona + '\'' +
+                '}';
     }
 
     public void canviarDePosicio(){
@@ -64,9 +80,8 @@ public class Jugador extends Persona {
                 }
             }while(posicioActual.equals(novaPosicio));
             this.setPosicio(novaPosicio);
-            this.setPuntuacio(this.getPuntuacio()+1);
-            System.out.println("Canvi de posició! Ara juga de " + this.getPosicio() + " i la seva qualitat augmenta a " + this.getPuntuacio() );
+            this.setQualitat(this.getQualitat()+1);
+            System.out.println("Canvi de posició! Ara juga de " + this.getPosicio() + " i la seva qualitat augmenta a " + this.getQualitat() );
         }
     }
-
 }

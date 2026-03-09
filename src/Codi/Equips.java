@@ -1,8 +1,6 @@
 package Codi;
 
-import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -113,6 +111,42 @@ public class Equips {
     }
 
     public void fitxarPersona(){
+        Scanner sc = new Scanner(System.in);
+        String resposta="";
+        String tipusPersona="";
+        while (!resposta.equalsIgnoreCase("entrenador")&&!resposta.equalsIgnoreCase("jugador")) {
+            System.out.println("Vols fitxar a un entrenador o a un jugador?");
+            resposta = sc.nextLine();
+        }
+        if (resposta.equalsIgnoreCase("entrenador")) {
+            tipusPersona = "E";
+        } else {
+            tipusPersona = "J";
+        }
+        try {
+            BufferedReader br = new BufferedReader(new FileReader("mercado.txt"));
+            String linea;
+            int contador = 1;
+
+            while ((linea = br.readLine()) != null) {
+                String[] personas = linea.split(";");
+                if (personas[0].equals(tipusPersona)) {
+
+                    System.out.println(contador + ". " + personas[1] + " " + personas[2] + " " + personas[7] + " " + " |Qualitat: " + personas[8]+ " " + " |Data Naixement: " + personas[3] + " |Preu: " + personas[5]);
+                    contador++;
+                }
+
+            }
+            br.close();
+            System.out.println("Selecciona el número de la persona que vols fitxar:");
+            int numero = sc.nextInt();
+
+            System.out.println("Has fitxat al número: " + numero);
+
+        } catch (IOException e) {
+            System.out.println("Error al leer el archivo");
+        }
+
 
     }
 }

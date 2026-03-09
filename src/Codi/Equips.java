@@ -1,5 +1,8 @@
 package Codi;
 
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -71,7 +74,15 @@ public class Equips {
     public void setNom_president(String nom_president) {
         this.nom_president = nom_president;
     }
-    
+
+    public Entrenador getEntrenador() {
+        return entrenador;
+    }
+
+    public void setEntrenador(Entrenador entrenador) {
+        this.entrenador = entrenador;
+    }
+
     public double qualitatMitjana(){
         double mitjana = 0;
 
@@ -86,9 +97,22 @@ public class Equips {
         Scanner sc = new Scanner(System.in);
         System.out.println("Com es diu el nou president?");
         nom_president = sc.nextLine();
+        setNom_president(nom_president);
     }
 
     public void destituirEntrenador(){
+        String mercat_entrenador = "E"+";"+ getEntrenador().nom_persona+";"+getEntrenador().data_naixement+";"+getEntrenador().motivacio+";"+getEntrenador().sou_anual+";"+getEntrenador().getTornejos_guanyats()+";"+getEntrenador().isSeleccionador_nacional();
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter("src/Informacio/mercat_fitxatges.csv", true))) {
+            bw.write(mercat_entrenador);
+            bw.newLine();
+        } catch (IOException _) {
+        }
+
+        setEntrenador(null);
+
+    }
+
+    public void fitxarPersona(){
 
     }
 }

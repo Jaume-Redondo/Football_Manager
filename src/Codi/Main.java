@@ -4,6 +4,7 @@ import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.Random;
 import java.util.Scanner;
 import java.util.Date;
@@ -129,7 +130,9 @@ public class Main {
         int mes = sc.nextInt();
         System.out.println("Any de naixement "+ opcio);
         int any= sc.nextInt();
-        LocalDate data_naixement = LocalDate.of(any,mes,dia);
+        LocalDate data = LocalDate.of(any,mes,dia);
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        String data_naixement = data.format(formatter);
         System.out.println("Sou anual (numero sencer)");
         int sou_anual = sc.nextInt();
         int motivacio = 5;
@@ -144,23 +147,38 @@ public class Main {
 
             Jugador jugador = new Jugador(nom,cognom,motivacio,data_naixement,sou_anual,dorsal,posicio,qualitat);
 
-            // ESTO ES PARA METERLO EN MERCADO DE FIXAJES PERO FALTA RETOCAR
+            String mercat_jugador = "J"+";"+nom+";"+cognom+";"+data_naixement+";"+motivacio+";"+sou_anual+";"+dorsal+";"+posicio+";"+qualitat;
+
             try (BufferedWriter bw = new BufferedWriter(new FileWriter("src/Informacio/mercat_fitxatges.csv", true))) {
-                bw.write(jugador.toString()); // HAY QUE CAMBIAR EL JUGADOR.TOSTRING A UN STRING CON TODOS LOS DATOS
                 bw.newLine();
+                bw.write(mercat_jugador);
             } catch (IOException _) {
             }
 
-            System.out.println(jugador);
-
         } else {
             System.out.println("Quants tornejos ha guanyat?");
-            int tornejos = sc.nextInt();
-            System.out.println("Es seleccionador nacional?");
-            boolean seleccionador_nacional = sc.nextBoolean();
+            int tornejos_guanyats = sc.nextInt();
+            System.out.println("Es seleccionador nacional? (S/N)");
+            boolean seleccionador_nacional = false;
+            while(!opcio.equalsIgnoreCase("S")&& !(opcio.equalsIgnoreCase("N"))) {
+                if (sc.nextLine().equalsIgnoreCase("S")) {
+                    seleccionador_nacional = true;
+                } else if (sc.nextLine().equalsIgnoreCase("N")) {
+                    seleccionador_nacional = true;
+                } else {
+                    System.out.println("Aquesta no es una opció valida");
+                }
+            }
 
-            Entrenador entrenador = new Entrenador(nom,cognom,motivacio,data_naixement,sou_anual,tornejos,seleccionador_nacional);
-            System.out.println(entrenador);
+            Entrenador entrenador = new Entrenador(nom,cognom,motivacio,data_naixement,sou_anual,tornejos_guanyats,seleccionador_nacional);
+
+            String mercat_entrenador = "E"+";"+nom+";"+cognom+";"+data_naixement+";"+sou_anual+";"+tornejos_guanyats+";"+seleccionador_nacional;
+
+            try (BufferedWriter bw = new BufferedWriter(new FileWriter("src/Informacio/mercat_fitxatges.csv", true))) {
+                bw.newLine();
+                bw.write(mercat_entrenador);
+            } catch (IOException _) {
+            }
         }
     }
 

@@ -61,5 +61,5 @@ public class Persona {
 
     public void entrenar(){
         double motivacio = getMotivacio() + 0.2;
-    };
+    }
 }

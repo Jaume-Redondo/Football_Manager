@@ -42,10 +42,7 @@ public class Entrenador extends Persona {
                 ", Es selecionador nacional? = " + seleccionador_nacional;
     }
 
-
     public void incrementarSou (){
         this.sou_anual = (int) (sou_anual + (sou_anual*(0.5/100)));
     }
-
-
 }

@@ -151,7 +151,7 @@ public class Equips {
         }
     }
 
-    public void carregarEquips() throws IOException {
+    public static void carregarEquips() throws IOException {
         BufferedReader br = new BufferedReader(new FileReader("equips.csv"));
         String linea;
         while ((linea = br.readLine()) != null) {
@@ -160,4 +160,45 @@ public class Equips {
         }
         br.close();
     }
+
+    public void agregarJugador(Jugador jugador) {
+        jugadors.add(jugador);
+    }
+
+    public static void cargarJugadores(ArrayList<String> jugadors, ArrayList<Equips> equips) {
+        for (String linea : jugadors) {
+            String[] dades = linea.split(";");
+            String nomEquip = dades[0];
+            String nom = dades[1];
+            String cognom = dades[2];
+            int numero = Integer.parseInt(dades[3]);
+            String dataNaixement = dades[4];
+            int salari = Integer.parseInt(dades[5]);
+            int dorsal = Integer.parseInt(dades[6]);
+            String posicio = dades[7];
+            int valoracio = Integer.parseInt(dades[8]);
+
+            Jugador jugador = new Jugador(nom, cognom, numero, dataNaixement, salari, dorsal, posicio, valoracio);
+
+            boolean agregat = false;
+            for (Equips e : equips) {
+                if (e.nom_equip.equals(nomEquip)) {
+                    e.agregarJugador(jugador);
+                    agregat = true;
+                }
+            }
+            if (!agregat) {
+                System.out.println("Equipo no encontrado para jugador: " + nom + " " + cognom);
+            }
+        }
+    }
+
+    public void mostrarJugadores() {
+        System.out.println("Jugadores de " + nom_equip + ":");
+        for (Jugador j : jugadors) {
+            System.out.println(j.nom_persona + " " + j.cognom + " - " + j.getPosicio());
+        }
+    }
+
+
 }

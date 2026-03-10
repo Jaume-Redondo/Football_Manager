@@ -23,6 +23,8 @@ public class Equips {
         this.nom_estadi = nom_estadi;
         this.motivacio = motivacio;
         this.nom_president = nom_president;
+        jugadors = new ArrayList<>();
+        entrenador = new Entrenador();
     }
 
     public String getNom_equip() {
@@ -99,7 +101,8 @@ public class Equips {
     }
 
     public void destituirEntrenador(){
-        String mercat_entrenador = "E"+";"+ getEntrenador().nom_persona+";"+getEntrenador().data_naixement+";"+getEntrenador().motivacio+";"+getEntrenador().sou_anual+";"+getEntrenador().getTornejos_guanyats()+";"+getEntrenador().isSeleccionador_nacional();
+        String mercat_entrenador = "E"+";"+ getEntrenador().nom_persona+";"+getEntrenador().data_naixement+";"+getEntrenador().motivacio+
+                ";"+getEntrenador().sou_anual+";"+getEntrenador().getTornejos_guanyats()+";"+getEntrenador().isSeleccionador_nacional();
         try (BufferedWriter bw = new BufferedWriter(new FileWriter("src/Informacio/mercat_fitxatges.csv", true))) {
             bw.write(mercat_entrenador);
             bw.newLine();
@@ -114,7 +117,7 @@ public class Equips {
         Scanner sc = new Scanner(System.in);
         String resposta="";
         String tipusPersona="";
-        while (!resposta.equalsIgnoreCase("entrenador")&&!resposta.equalsIgnoreCase("jugador")) {
+        while (!resposta.equalsIgnoreCase("entrenador") && !resposta.equalsIgnoreCase("jugador")) {
             System.out.println("Vols fitxar a un entrenador o a un jugador?");
             resposta = sc.nextLine();
         }
@@ -132,21 +135,29 @@ public class Equips {
                 String[] personas = linea.split(";");
                 if (personas[0].equals(tipusPersona)) {
 
-                    System.out.println(contador + ". " + personas[1] + " " + personas[2] + " " + personas[7] + " " + " |Qualitat: " + personas[8]+ " " + " |Data Naixement: " + personas[3] + " |Preu: " + personas[5]);
+                    System.out.println(contador + ". " + personas[1] + " " + personas[2] + " " + personas[7] + " " + " |Qualitat: " + personas[8]+ " " +
+                            " |Data Naixement: " + personas[3] + " |Preu: " + personas[5]);
                     contador++;
                 }
 
             }
             br.close();
-            System.out.println("Selecciona el número de la persona que vols fitxar:");
-            int numero = sc.nextInt();
-
-            System.out.println("Has fitxat al número: " + numero);
+            System.out.println("Escriu el nom de la persona que vols fitxar:");
+            int nom = sc.nextInt();
+            System.out.println("Has fitxat a: " + nom);
 
         } catch (IOException e) {
             System.out.println("Error al leer el archivo");
         }
+    }
 
-
+    public void carregarEquips() throws IOException {
+        BufferedReader br = new BufferedReader(new FileReader("equips.csv"));
+        String linea;
+        while ((linea = br.readLine()) != null) {
+            String[] equip = linea.split(";");
+            Equips e = new Equips(equip[0], Integer.parseInt(equip[1]), equip[2], equip[3], Integer.parseInt(equip[4]), equip[5]);
+        }
+        br.close();
     }
 }

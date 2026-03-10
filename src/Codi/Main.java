@@ -5,15 +5,17 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
-import java.util.Date;
 
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         String login = "";
         boolean sortir = true;
+
+        ArrayList<Persona> mercat = Mercat.llegirMercat();
 
         login = tipusLogin(login);
 
@@ -64,7 +66,6 @@ public class Main {
 
         } while (sortir);
     }
-
 
 
     private static String tipusLogin(String login) {

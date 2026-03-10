@@ -18,6 +18,7 @@ public class Jugador extends Persona {
         this.qualitat = qualitat;
     }
 
+
     public int getDorsal() {
         return dorsal;
     }

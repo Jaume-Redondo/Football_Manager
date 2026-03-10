@@ -10,8 +10,15 @@ import java.util.Random;
 import java.util.Scanner;
 
 public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+    public static void main(String[] args) throws IOException {
+
+        ArrayList<Equips> equips = Equips.carregarEquips();
+        ArrayList<Jugador> jugadors = Equips.carregarJugadors();
+        Equips.afegirJugadorsEquips(jugadors, equips, Equips.obtenirFitxerJugadors());
+        for (Equips e : equips) {
+            e.mostrarJugadors();
+        }
+       /* Scanner sc = new Scanner(System.in);
         String login = "";
         boolean sortir = true;
 
@@ -181,6 +188,7 @@ public class Main {
             } catch (IOException _) {
             }
         }
-    }
+    } */
 
+    }
 }

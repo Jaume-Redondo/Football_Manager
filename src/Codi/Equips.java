@@ -14,7 +14,10 @@ public class Equips {
     private ArrayList<Jugador> jugadors;
     private Entrenador entrenador;
 
-    public Equips(){}
+    public Equips() {
+        jugadors = new ArrayList<>();
+        entrenador = new Entrenador();
+    }
 
     public Equips(String nom_equip, int any_fundacio, String ciutat, String nom_estadi, int motivacio, String nom_president) {
         this.nom_equip = nom_equip;
@@ -27,147 +30,98 @@ public class Equips {
         entrenador = new Entrenador();
     }
 
-    public String getNom_equip() {
-        return nom_equip;
-    }
+    public String getNom_equip() { return nom_equip; }
+    public void setNom_equip(String nom_equip) { this.nom_equip = nom_equip; }
+    public int getAny_fundacio() { return any_fundacio; }
+    public void setAny_fundacio(int any_fundacio) { this.any_fundacio = any_fundacio; }
+    public String getCiutat() { return ciutat; }
+    public void setCiutat(String ciutat) { this.ciutat = ciutat; }
+    public int getMotivacio() { return motivacio; }
+    public void setMotivacio(int motivacio) { this.motivacio = motivacio; }
+    public String getNom_estadi() { return nom_estadi; }
+    public void setNom_estadi(String nom_estadi) { this.nom_estadi = nom_estadi; }
+    public String getNom_president() { return nom_president; }
+    public void setNom_president(String nom_president) { this.nom_president = nom_president; }
+    public Entrenador getEntrenador() { return entrenador; }
+    public void setEntrenador(Entrenador entrenador) { this.entrenador = entrenador; }
 
-    public void setNom_equip(String nom_equip) {
-        this.nom_equip = nom_equip;
-    }
 
-    public int getAny_fundacio() {
-        return any_fundacio;
-    }
-
-    public void setAny_fundacio(int any_fundacio) {
-        this.any_fundacio = any_fundacio;
-    }
-
-    public String getCiutat() {
-        return ciutat;
-    }
-
-    public void setCiutat(String ciutat) {
-        this.ciutat = ciutat;
-    }
-
-    public int getMotivacio() {
-        return motivacio;
-    }
-
-    public void setMotivacio(int motivacio) {
-        this.motivacio = motivacio;
-    }
-
-    public String getNom_estadi() {
-        return nom_estadi;
-    }
-
-    public void setNom_estadi(String nom_estadi) {
-        this.nom_estadi = nom_estadi;
-    }
-
-    public String getNom_president() {
-        return nom_president;
-    }
-
-    public void setNom_president(String nom_president) {
-        this.nom_president = nom_president;
-    }
-
-    public Entrenador getEntrenador() {
-        return entrenador;
-    }
-
-    public void setEntrenador(Entrenador entrenador) {
-        this.entrenador = entrenador;
-    }
-
-    public double qualitatMitjana(){
+    public double qualitatMitjana() {
+        if (jugadors.isEmpty()) return 0;
         double mitjana = 0;
-
-        for (Jugador jugador: jugadors){
+        for (Jugador jugador : jugadors) {
             mitjana += jugador.getQualitat();
         }
-
         return mitjana / jugadors.size();
     }
 
-    public void modificarPresident(String nom_president){
+    public void modificarPresident() {
         Scanner sc = new Scanner(System.in);
         System.out.println("Com es diu el nou president?");
-        nom_president = sc.nextLine();
-        setNom_president(nom_president);
+        String nouPresident = sc.nextLine();
+        setNom_president(nouPresident);
     }
 
-    public void destituirEntrenador(){
-        String mercat_entrenador = "E"+";"+ getEntrenador().nom_persona+";"+getEntrenador().data_naixement+";"+getEntrenador().motivacio+
-                ";"+getEntrenador().sou_anual+";"+getEntrenador().getTornejos_guanyats()+";"+getEntrenador().isSeleccionador_nacional();
+    public void destituirEntrenador() {
+        if (entrenador == null) return;
+        String mercat_entrenador = "E;" + entrenador.nom_persona + ";" + entrenador.data_naixement + ";" +
+                entrenador.motivacio + ";" + entrenador.sou_anual + ";" + entrenador.getTornejos_guanyats() + ";" +
+                entrenador.isSeleccionador_nacional();
         try (BufferedWriter bw = new BufferedWriter(new FileWriter("src/Informacio/mercat_fitxatges.csv", true))) {
             bw.write(mercat_entrenador);
             bw.newLine();
-        } catch (IOException _) {
-        }
+        } catch (IOException ignored) { }
 
         setEntrenador(null);
-
     }
 
-    public void fitxarPersona(){
-        Scanner sc = new Scanner(System.in);
-        String resposta="";
-        String tipusPersona="";
-        while (!resposta.equalsIgnoreCase("entrenador") && !resposta.equalsIgnoreCase("jugador")) {
-            System.out.println("Vols fitxar a un entrenador o a un jugador?");
-            resposta = sc.nextLine();
-        }
-        if (resposta.equalsIgnoreCase("entrenador")) {
-            tipusPersona = "E";
-        } else {
-            tipusPersona = "J";
-        }
-        try {
-            BufferedReader br = new BufferedReader(new FileReader("mercado.txt"));
-            String linea;
-            int contador = 1;
-
-            while ((linea = br.readLine()) != null) {
-                String[] personas = linea.split(";");
-                if (personas[0].equals(tipusPersona)) {
-
-                    System.out.println(contador + ". " + personas[1] + " " + personas[2] + " " + personas[7] + " " + " |Qualitat: " + personas[8]+ " " +
-                            " |Data Naixement: " + personas[3] + " |Preu: " + personas[5]);
-                    contador++;
-                }
-
-            }
-            br.close();
-            System.out.println("Escriu el nom de la persona que vols fitxar:");
-            int nom = sc.nextInt();
-            System.out.println("Has fitxat a: " + nom);
-
-        } catch (IOException e) {
-            System.out.println("Error al leer el archivo");
-        }
-    }
-
-    public static void carregarEquips() throws IOException {
-        BufferedReader br = new BufferedReader(new FileReader("equips.csv"));
-        String linea;
-        while ((linea = br.readLine()) != null) {
-            String[] equip = linea.split(";");
-            Equips e = new Equips(equip[0], Integer.parseInt(equip[1]), equip[2], equip[3], Integer.parseInt(equip[4]), equip[5]);
-        }
-        br.close();
-    }
-
-    public void agregarJugador(Jugador jugador) {
+    public void afegirJugador(Jugador jugador) {
         jugadors.add(jugador);
     }
 
-    public static void cargarJugadores(ArrayList<String> jugadors, ArrayList<Equips> equips) {
-        for (String linea : jugadors) {
+    public void mostrarJugadors() {
+        System.out.println("Jugadors de " + nom_equip + ":");
+        for (Jugador j : jugadors) {
+            System.out.println(j.nom_persona + " " + j.cognom + " - " + j.getPosicio());
+        }
+    }
+
+    public static ArrayList<Equips> carregarEquips() throws IOException {
+        BufferedReader br = new BufferedReader(new FileReader("src/Informacio/equips.csv"));
+        ArrayList<Equips> equips = new ArrayList<>();
+        String linea;
+
+        while ((linea = br.readLine()) != null) {
             String[] dades = linea.split(";");
+            Equips e = new Equips(dades[0], Integer.parseInt(dades[1]), dades[2], dades[3], Integer.parseInt(dades[4]), dades[5]);
+            equips.add(e);
+        }
+        br.close();
+        return equips;
+    }
+
+    public static ArrayList<Jugador> carregarJugadors() throws IOException {
+        BufferedReader br = new BufferedReader(new FileReader("src/Informacio/jugadors_equips.csv"));
+        ArrayList<Jugador> jugadors = new ArrayList<>();
+        String linea;
+
+        while ((linea = br.readLine()) != null) {
+            String[] dades = linea.split(";");
+            Jugador j = new Jugador(dades[1], dades[2], Integer.parseInt(dades[3]), dades[4],
+                    Integer.parseInt(dades[5]), Integer.parseInt(dades[6]), dades[7], Integer.parseInt(dades[8]));
+            jugadors.add(j);
+        }
+        br.close();
+        return jugadors;
+    }
+
+    public static void afegirJugadorsEquips(ArrayList<Jugador> jugadors, ArrayList<Equips> equips, String fitxerJugadors) throws IOException {
+        BufferedReader br = new BufferedReader(new FileReader(fitxerJugadors));
+        String linea;
+
+        while ((linea = br.readLine()) != null) {
+            String[] dades = linea.split(";");
+
             String nomEquip = dades[0];
             String nom = dades[1];
             String cognom = dades[2];
@@ -183,22 +137,21 @@ public class Equips {
             boolean agregat = false;
             for (Equips e : equips) {
                 if (e.nom_equip.equals(nomEquip)) {
-                    e.agregarJugador(jugador);
+                    e.afegirJugador(jugador);
                     agregat = true;
+                    break;
                 }
             }
             if (!agregat) {
-                System.out.println("Equipo no encontrado para jugador: " + nom + " " + cognom);
+                System.out.println("Equip no trobat per jugador: " + nom + " " + cognom);
             }
+
+            jugadors.add(jugador);
         }
+        br.close();
     }
 
-    public void mostrarJugadores() {
-        System.out.println("Jugadores de " + nom_equip + ":");
-        for (Jugador j : jugadors) {
-            System.out.println(j.nom_persona + " " + j.cognom + " - " + j.getPosicio());
-        }
+    public static String obtenirFitxerJugadors() {
+        return "src/Informacio/jugadors_equips.csv";
     }
-
-
 }

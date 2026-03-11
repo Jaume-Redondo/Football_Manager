@@ -122,15 +122,15 @@ public class Equips {
         while ((linea = br.readLine()) != null) {
             String[] dades = linea.split(";");
 
-            String nomEquip = dades[0];
-            String nom = dades[1];
-            String cognom = dades[2];
-            int numero = Integer.parseInt(dades[3]);
-            String dataNaixement = dades[4];
-            int salari = Integer.parseInt(dades[5]);
-            int dorsal = Integer.parseInt(dades[6]);
-            String posicio = dades[7];
-            int valoracio = Integer.parseInt(dades[8]);
+            String nomEquip = dades[8];
+            String nom = dades[0];
+            String cognom = dades[1];
+            int numero = Integer.parseInt(dades[2]);
+            String dataNaixement = dades[3];
+            int salari = Integer.parseInt(dades[4]);
+            int dorsal = Integer.parseInt(dades[5]);
+            String posicio = dades[6];
+            int valoracio = Integer.parseInt(dades[7]);
 
             Jugador jugador = new Jugador(nom, cognom, numero, dataNaixement, salari, dorsal, posicio, valoracio);
 
@@ -145,7 +145,6 @@ public class Equips {
             if (!agregat) {
                 System.out.println("Equip no trobat per jugador: " + nom + " " + cognom);
             }
-
             jugadors.add(jugador);
         }
         br.close();

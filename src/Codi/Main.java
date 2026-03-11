@@ -18,7 +18,7 @@ public class Main {
         for (Equips e : equips) {
             e.mostrarJugadors();
         } */
-       Scanner sc = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
         String login = "";
         boolean sortir = true;
 
@@ -32,7 +32,7 @@ public class Main {
             System.out.println("Escull una opcio pel seu número ");
             int opcio = sc.nextInt();
 
-            if (opcio==0) {
+            if (opcio == 0) {
                 sortir = false;
             }
             if (login.equalsIgnoreCase("admin")) {
@@ -101,7 +101,7 @@ public class Main {
             System.out.println("0- Sortir");
             System.out.println("-------------------------------------------------------");
 
-        } else{
+        } else {
             System.out.println("-------------------------------------------------------");
             System.out.println("1- Veure classificació lliga actual");
             System.out.println("2- Gestionar el meu equip");
@@ -128,17 +128,17 @@ public class Main {
         }
         opcio = opcio.toLowerCase();
 
-        System.out.println("Nom "+ opcio);
+        System.out.println("Nom " + opcio);
         String nom = sc.nextLine();
-        System.out.println("Cognom "+ opcio);
+        System.out.println("Cognom " + opcio);
         String cognom = sc.nextLine();
-        System.out.println("Dia de naixement "+ opcio);
+        System.out.println("Dia de naixement " + opcio);
         int dia = sc.nextInt();
-        System.out.println("Mes de naixement "+ opcio);
+        System.out.println("Mes de naixement " + opcio);
         int mes = sc.nextInt();
-        System.out.println("Any de naixement "+ opcio);
-        int any= sc.nextInt();
-        LocalDate data = LocalDate.of(any,mes,dia);
+        System.out.println("Any de naixement " + opcio);
+        int any = sc.nextInt();
+        LocalDate data = LocalDate.of(any, mes, dia);
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         LocalDate data_naixement = LocalDate.parse(data.format(formatter));
         System.out.println("Sou anual (numero sencer)");
@@ -153,9 +153,9 @@ public class Main {
             String posicio = sc.nextLine();
             int qualitat = rand.nextInt(71) + 30;
 
-            Jugador jugador = new Jugador(nom,cognom,motivacio,data_naixement,sou_anual,dorsal,posicio,qualitat);
+            Jugador jugador = new Jugador(nom, cognom, motivacio, data_naixement, sou_anual, dorsal, posicio, qualitat);
 
-            String mercat_jugador = "J"+";"+nom+";"+cognom+";"+data_naixement+";"+motivacio+";"+sou_anual+";"+dorsal+";"+posicio+";"+qualitat;
+            String mercat_jugador = "J" + ";" + nom + ";" + cognom + ";" + data_naixement + ";" + motivacio + ";" + sou_anual + ";" + dorsal + ";" + posicio + ";" + qualitat;
 
             try (BufferedWriter bw = new BufferedWriter(new FileWriter("src/Informacio/mercat_fitxatges.csv", true))) {
                 bw.newLine();
@@ -168,7 +168,7 @@ public class Main {
             int tornejos_guanyats = sc.nextInt();
             System.out.println("Es seleccionador nacional? (S/N)");
             boolean seleccionador_nacional = false;
-            while(!opcio.equalsIgnoreCase("S")&& !(opcio.equalsIgnoreCase("N"))) {
+            while (!opcio.equalsIgnoreCase("S") && !(opcio.equalsIgnoreCase("N"))) {
                 if (sc.nextLine().equalsIgnoreCase("S")) {
                     seleccionador_nacional = true;
                 } else if (sc.nextLine().equalsIgnoreCase("N")) {
@@ -178,9 +178,9 @@ public class Main {
                 }
             }
 
-            Entrenador entrenador = new Entrenador(nom,cognom,motivacio,data_naixement,sou_anual,tornejos_guanyats,seleccionador_nacional);
+            Entrenador entrenador = new Entrenador(nom, cognom, motivacio, data_naixement, sou_anual, tornejos_guanyats, seleccionador_nacional);
 
-            String mercat_entrenador = "E"+";"+nom+";"+cognom+";"+data_naixement+";"+sou_anual+";"+tornejos_guanyats+";"+seleccionador_nacional;
+            String mercat_entrenador = "E" + ";" + nom + ";" + cognom + ";" + data_naixement + ";" + sou_anual + ";" + tornejos_guanyats + ";" + seleccionador_nacional;
 
             try (BufferedWriter bw = new BufferedWriter(new FileWriter("src/Informacio/mercat_fitxatges.csv", true))) {
                 bw.newLine();
@@ -190,4 +190,4 @@ public class Main {
         }
     }
 
-    }
+}

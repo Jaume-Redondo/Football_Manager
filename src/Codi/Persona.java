@@ -5,13 +5,14 @@ import java.time.LocalDate;
 public class Persona {
     protected String nom_persona;
     protected String cognom;
-    protected LocalDate  data_naixement;
+    protected LocalDate data_naixement;
     protected int motivacio;
     protected int sou_anual;
 
-    public Persona(){};
+    public Persona() {
+    }
 
-    public Persona(String nom_persona, String cognom, int motivacio, LocalDate  data_naixement, int sou_anual) {
+    public Persona(String nom_persona, String cognom, int motivacio, LocalDate data_naixement, int sou_anual) {
         this.nom_persona = nom_persona;
         this.cognom = cognom;
         this.motivacio = motivacio;
@@ -35,11 +36,11 @@ public class Persona {
         this.cognom = cognom;
     }
 
-    public LocalDate  getData_naixement() {
+    public LocalDate getData_naixement() {
         return data_naixement;
     }
 
-    public void setData_naixement(LocalDate  data_naixement) {
+    public void setData_naixement(LocalDate data_naixement) {
         this.data_naixement = data_naixement;
     }
 
@@ -59,7 +60,7 @@ public class Persona {
         this.sou_anual = sou_anual;
     }
 
-    public void entrenar(){
+    public void entrenar() {
         double motivacio = getMotivacio() + 0.2;
     }
 }

@@ -21,6 +21,7 @@ public class Equips {
         entrenador = new Entrenador();
     }
 
+
     public Equips(String nom_equip, int any_fundacio, String ciutat, String nom_estadi, int motivacio, String nom_president) {
         this.nom_equip = nom_equip;
         this.any_fundacio = any_fundacio;
@@ -32,20 +33,61 @@ public class Equips {
         entrenador = new Entrenador();
     }
 
-    public String getNom_equip() { return nom_equip; }
-    public void setNom_equip(String nom_equip) { this.nom_equip = nom_equip; }
-    public int getAny_fundacio() { return any_fundacio; }
-    public void setAny_fundacio(int any_fundacio) { this.any_fundacio = any_fundacio; }
-    public String getCiutat() { return ciutat; }
-    public void setCiutat(String ciutat) { this.ciutat = ciutat; }
-    public int getMotivacio() { return motivacio; }
-    public void setMotivacio(int motivacio) { this.motivacio = motivacio; }
-    public String getNom_estadi() { return nom_estadi; }
-    public void setNom_estadi(String nom_estadi) { this.nom_estadi = nom_estadi; }
-    public String getNom_president() { return nom_president; }
-    public void setNom_president(String nom_president) { this.nom_president = nom_president; }
-    public Entrenador getEntrenador() { return entrenador; }
-    public void setEntrenador(Entrenador entrenador) { this.entrenador = entrenador; }
+    public String getNom_equip() {
+        return nom_equip;
+    }
+
+    public void setNom_equip(String nom_equip) {
+        this.nom_equip = nom_equip;
+    }
+
+    public int getAny_fundacio() {
+        return any_fundacio;
+    }
+
+    public void setAny_fundacio(int any_fundacio) {
+        this.any_fundacio = any_fundacio;
+    }
+
+    public String getCiutat() {
+        return ciutat;
+    }
+
+    public void setCiutat(String ciutat) {
+        this.ciutat = ciutat;
+    }
+
+    public int getMotivacio() {
+        return motivacio;
+    }
+
+    public void setMotivacio(int motivacio) {
+        this.motivacio = motivacio;
+    }
+
+    public String getNom_estadi() {
+        return nom_estadi;
+    }
+
+    public void setNom_estadi(String nom_estadi) {
+        this.nom_estadi = nom_estadi;
+    }
+
+    public String getNom_president() {
+        return nom_president;
+    }
+
+    public void setNom_president(String nom_president) {
+        this.nom_president = nom_president;
+    }
+
+    public Entrenador getEntrenador() {
+        return entrenador;
+    }
+
+    public void setEntrenador(Entrenador entrenador) {
+        this.entrenador = entrenador;
+    }
 
 
     public double qualitatMitjana() {
@@ -72,7 +114,8 @@ public class Equips {
         try (BufferedWriter bw = new BufferedWriter(new FileWriter("src/Informacio/mercat_fitxatges.csv", true))) {
             bw.write(mercat_entrenador);
             bw.newLine();
-        } catch (IOException ignored) { }
+        } catch (IOException ignored) {
+        }
 
         setEntrenador(null);
     }
@@ -112,7 +155,7 @@ public class Equips {
             String[] dades = linea.split(";");
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
             LocalDate dataNaixement = LocalDate.parse(dades[3], formatter);
-            Jugador j = new Jugador(dades[0], dades[1],Integer.parseInt(dades[2]), dataNaixement,
+            Jugador j = new Jugador(dades[0], dades[1], Integer.parseInt(dades[2]), dataNaixement,
                     Integer.parseInt(dades[4]), Integer.parseInt(dades[5]), dades[6], Integer.parseInt(dades[7]));
             jugadors.add(j);
         }
@@ -132,7 +175,7 @@ public class Equips {
             String cognom = dades[1];
             int numero = Integer.parseInt(dades[2]);
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-            LocalDate  dataNaixement = LocalDate.parse(dades[3], formatter);
+            LocalDate dataNaixement = LocalDate.parse(dades[3], formatter);
             int salari = Integer.parseInt(dades[4]);
             int dorsal = Integer.parseInt(dades[5]);
             String posicio = dades[6];

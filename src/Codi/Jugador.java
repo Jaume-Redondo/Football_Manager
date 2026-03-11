@@ -9,15 +9,15 @@ public class Jugador extends Persona {
     private String posicio;
     private int qualitat;
 
-    public Jugador() {}
+    public Jugador() {
+    }
 
-    public Jugador (String nom_persona, String cognom, int motivacio, LocalDate  data_naixement, int sou_anual, int dorsal, String posicio, int qualitat) {
+    public Jugador(String nom_persona, String cognom, int motivacio, LocalDate data_naixement, int sou_anual, int dorsal, String posicio, int qualitat) {
         super(nom_persona, cognom, motivacio, data_naixement, sou_anual);
         this.dorsal = dorsal;
         this.posicio = posicio;
         this.qualitat = qualitat;
     }
-
 
 
     public int getDorsal() {
@@ -57,15 +57,15 @@ public class Jugador extends Persona {
                 ", Qualitat = " + qualitat;
     }
 
-    public void canviarDePosicio(){
+    public void canviarDePosicio() {
         Random rand = new Random();
         int numero = rand.nextInt(100);
-        if(numero<5){
+        if (numero < 5) {
             String posicioActual = this.getPosicio();
             String novaPosicio = "";
             do {
                 int pos = rand.nextInt(4);
-                switch(numero){
+                switch (numero) {
                     case 0:
                         this.setPosicio("POR");
                         break;
@@ -79,10 +79,10 @@ public class Jugador extends Persona {
                         this.setPosicio("DAV");
                         break;
                 }
-            }while(posicioActual.equals(novaPosicio));
+            } while (posicioActual.equals(novaPosicio));
             this.setPosicio(novaPosicio);
-            this.setQualitat(this.getQualitat()+1);
-            System.out.println("Canvi de posició! Ara juga de " + this.getPosicio() + " i la seva qualitat augmenta a " + this.getQualitat() );
+            this.setQualitat(this.getQualitat() + 1);
+            System.out.println("Canvi de posició! Ara juga de " + this.getPosicio() + " i la seva qualitat augmenta a " + this.getQualitat());
         }
     }
 }

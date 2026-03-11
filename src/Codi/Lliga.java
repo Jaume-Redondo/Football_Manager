@@ -6,7 +6,8 @@ public class Lliga {
     private String nom_lliga;
     private int quantitat_equips;
 
-    public Lliga() {}
+    public Lliga() {
+    }
 
     public Lliga(String nom_lliga, int quantitat_equips) {
         this.nom_lliga = nom_lliga;
@@ -29,38 +30,38 @@ public class Lliga {
         this.quantitat_equips = quantitat_equips;
     }
 
-    public void afegirEquip(){
+    public void afegirEquip() {
         Scanner sc = new Scanner(System.in);
         System.out.println("Com es diu l'equip?");
-        String nom_equip= sc.nextLine();
+        String nom_equip = sc.nextLine();
         System.out.println("En quin any va ser fundat?");
-        int any= sc.nextInt();
+        int any = sc.nextInt();
         System.out.println("De quina ciutat és l'equip?");
-        String ciutat= sc.nextLine();
+        String ciutat = sc.nextLine();
         System.out.println("Quin és el nom del estadi?");
-        String estadi= sc.nextLine();
+        String estadi = sc.nextLine();
         System.out.println("Quina és la motivació");
-        int motivacio= sc.nextInt();
+        int motivacio = sc.nextInt();
         System.out.println("Com es diu el president?");
-        String nom_president= sc.nextLine();
+        String nom_president = sc.nextLine();
 
-        Equips equips = new Equips(nom_equip, any, ciutat, estadi, motivacio, nom_president );
+        Equips equips = new Equips(nom_equip, any, ciutat, estadi, motivacio, nom_president);
         System.out.println("Equip afegit correctament: " + nom_equip);
     }
 
-    public void disputarPartits(){
+    public void disputarPartits() {
 
     }
 
-    public void equipMesGolsFavors(){
+    public void equipMesGolsFavors() {
 
     }
 
-    public void equipMesGolsContra(){
+    public void equipMesGolsContra() {
 
     }
 
-    public void mostrarClasificacio(){
+    public void mostrarClasificacio() {
 
     }
 

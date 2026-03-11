@@ -12,12 +12,13 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) throws IOException {
 
-        /* ArrayList<Equips> equips = Equips.carregarEquips();
-        ArrayList<Jugador> jugadors = Equips.carregarJugadors();
-        Equips.afegirJugadorsEquips(jugadors, equips, Equips.obtenirFitxerJugadors());
-        for (Equips e : equips) {
+         ArrayList<Equip> equips = Equip.carregarEquips();
+         ArrayList<Jugador> jugadors = Equip.carregarJugadors();
+         Equip.afegirJugadorsEquips(jugadors, equips, Equip.obtenirFitxerJugadors());
+
+         /*for (Equip e : equips) {
             e.mostrarJugadors();
-        } */
+        }*/
         Scanner sc = new Scanner(System.in);
         String login = "";
         boolean sortir = true;
@@ -59,9 +60,36 @@ public class Main {
                     case 1:
                         return;
                     case 2:
-                        return;
+                        submenuManager();
+                        opcio = sc.nextInt();
+                        switch (opcio) {
+                            case 1:
+                                return;
+                            case 2:
+                                return;
+                            case 3:
+                                return;
+                            case 4:
+                                return;
+                        };
                     case 3:
-                        return;
+                        boolean existeix = false;
+                        sc.nextLine();
+                        do {
+                            System.out.println("Quin equip vols consultar?");
+                            String nom_equip = sc.nextLine();
+                            for (Equip e: equips) {
+                                if (nom_equip.equalsIgnoreCase(e.getNom_equip())) {
+                                    System.out.println( e.toString());
+                                    existeix = true;
+                                }
+
+                        }
+                            if (!existeix) {
+                                System.out.println("No s'ha trobat l'equip \"" + nom_equip + "\". Torna-ho a intentar.");
+                            }
+
+                        }while(!existeix);
                     case 4:
                         return;
                     case 5:
@@ -113,6 +141,19 @@ public class Main {
             System.out.println("-------------------------------------------------------");
 
         }
+    }
+
+    private static void submenuManager(){
+
+        System.out.println("Escull una opcio pel seu número ");
+        System.out.println("Gestionar el meu equip");
+        System.out.println("-------------------------------------------------------");
+        System.out.println("1- Donar de baixa l'equip");
+        System.out.println("2- Modificar president");
+        System.out.println("3- Destituir entrenador");
+        System.out.println("4- Fitxar jugador o entrenador");
+        System.out.println("0- Sortir");
+        System.out.println("-------------------------------------------------------");
     }
 
     private static void altaPersona() {

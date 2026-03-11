@@ -12,13 +12,13 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) throws IOException {
 
-        ArrayList<Equips> equips = Equips.carregarEquips();
+        /* ArrayList<Equips> equips = Equips.carregarEquips();
         ArrayList<Jugador> jugadors = Equips.carregarJugadors();
         Equips.afegirJugadorsEquips(jugadors, equips, Equips.obtenirFitxerJugadors());
         for (Equips e : equips) {
             e.mostrarJugadors();
-        }
-       /* Scanner sc = new Scanner(System.in);
+        } */
+       Scanner sc = new Scanner(System.in);
         String login = "";
         boolean sortir = true;
 
@@ -140,7 +140,7 @@ public class Main {
         int any= sc.nextInt();
         LocalDate data = LocalDate.of(any,mes,dia);
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-        String data_naixement = data.format(formatter);
+        LocalDate data_naixement = LocalDate.parse(data.format(formatter));
         System.out.println("Sou anual (numero sencer)");
         int sou_anual = sc.nextInt();
         int motivacio = 5;
@@ -188,7 +188,6 @@ public class Main {
             } catch (IOException _) {
             }
         }
-    } */
+    }
 
     }
-}

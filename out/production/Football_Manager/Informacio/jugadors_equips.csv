@@ -1,30 +1,30 @@
-FC Barcelona;Marc;TerStegen;9;1992-04-30;120000;1;POR;90
-FC Barcelona;Pedri;Gonzalez;8;2002-11-25;80000;8;MIG;92
-FC Barcelona;Robert;Lewandowski;9;1988-08-21;200000;9;DAV;93
-Real Madrid;Vinicius;Junior;9;2000-07-12;180000;7;DEF;94
-Real Madrid;Jude;Bellingham;8;2003-06-29;150000;5;MIG;93
-Real Madrid;Thibaut;Courtois;9;1992-05-11;140000;1;POR;91
-Atlético de Madrid;Antoine;Griezmann;8;1991-03-21;170000;7;DAV;92
-Atlético de Madrid;Jan;Oblak;9;1993-01-07;130000;13;POR;90
-Atlético de Madrid;Koke;Resurreccion;8;1992-01-08;90000;6;MIG;88
-Sevilla FC;Ivan;Rakitic;8;1988-03-10;70000;10;MIG;86
-Sevilla FC;Youssef;En-Nesyri;7;1997-06-01;60000;15;DAV;87
-Sevilla FC;Sergio;Ramos;8;1986-03-30;9000000;4;DEF;89
-Valencia CF;Jose;Gaya;8;1995-05-25;70000;14;DEF;88
-Valencia CF;Hugo;Duro;7;1999-11-10;30000;9;DAV;84
-Valencia CF;Pepelu;Gonzalez;7;1998-08-11;25000;18;MIG;83
-Real Sociedad;Mikel;Oyarzabal;9;1997-04-21;80000;10;MIG;90
-Real Sociedad;Takefusa;Kubo;8;2001-06-04;60000;14;MIG;88
-Real Sociedad;Martin;Zubimendi;8;1999-02-02;50000;4;MIG;87
-Athletic Club;Inaki;Williams;8;1994-06-15;70000;9;DAV;88
-Athletic Club;Nico;Williams;9;2002-07-12;60000;11;MIG;90
-Athletic Club;Unai;Simon;8;1997-06-11;50000;1;POR;88
-Villarreal CF;Gerard;Moreno;8;1992-04-07;80000;7;DAV;89
-Villarreal CF;Dani;Parejo;8;1989-04-16;60000;10;MIG;88
-Villarreal CF;Juan;Foyth;7;1998-01-12;40000;8;DEF;85
-Celta de Vigo;Iago;Aspas;9;1987-08-01;70000;10;DAV;90
-Celta de Vigo;Fran;Beltran;7;1999-02-03;30000;8;MIG;84
-Celta de Vigo;Unai;Nunez;7;1997-01-30;35000;4;DEF;84
-Real Betis;Isco;Alarcon;8;1992-04-21;60000;22;MIG;88
-Real Betis;Nabil;Fekir;8;1993-07-18;70000;8;MIG;89
-Real Betis;Ayoze;Perez;8;1993-07-29;50000;10;DAV;86
+Ferran;Torres;8;29/02/2000;120000;11;DAV;90;FC Barcelona
+Gavi;Paez;8;05/08/2004;80000;6;MIG;92;FC Barcelona
+Joao;Felix;9;10/11/1999;200000;14;DAV;93;FC Barcelona
+Brahim;Diaz;9;03/08/1999;180000;21;MIG;91;Real Madrid
+Jude;Bellingham;8;29/06/2003;150000;5;MIG;93;Real Madrid
+Andriy;Lunin;8;11/02/1999;140000;13;POR;89;Real Madrid
+Angel;Correa;8;09/03/1995;170000;10;DAV;88;Atlético de Madrid
+Memphis;Depay;8;13/02/1994;130000;9;DAV;89;Atlético de Madrid
+Rodrigo;DePaul;8;24/05/1994;90000;5;MIG;87;Atlético de Madrid
+Ivan;Rakitic;8;10/03/1988;70000;10;MIG;86;Sevilla FC
+Youssef;En-Nesyri;7;01/06/1997;60000;15;DAV;87;Sevilla FC
+Sergio;Ramos;8;30/03/1986;9000000;4;DEF;89;Sevilla FC
+Jose;Gaya;8;25/05/1995;70000;14;DEF;88;Valencia CF
+Hugo;Duro;7;10/11/1999;30000;9;DAV;84;Valencia CF
+Pepelu;Gonzalez;7;11/08/1998;25000;18;MIG;83;Valencia CF
+Brais;Mendez;8;07/01/1997;80000;23;MIG;89;Real Sociedad
+Takefusa;Kubo;8;04/06/2001;60000;14;MIG;88;Real Sociedad
+Martin;Zubimendi;8;02/02/1999;50000;4;MIG;87;Real Sociedad
+Inaki;Williams;8;15/06/1994;70000;9;DAV;88;Athletic Club
+Nico;Williams;9;12/07/2002;60000;11;MIG;90;Athletic Club
+Unai;Simon;8;11/06/1997;50000;1;POR;88;Athletic Club
+Alexander;Sorloth;8;05/12/1995;80000;11;DAV;88;Villarreal CF
+Dani;Parejo;8;16/04/1989;60000;10;MIG;88;Villarreal CF
+Juan;Foyth;7;12/01/1998;40000;8;DEF;85;Villarreal CF
+Jonathan;Bamba;8;26/03/1996;70000;17;MIG;86;Celta de Vigo
+Fran;Beltran;7;03/02/1999;30000;8;MIG;84;Celta de Vigo
+Unai;Nunez;7;30/01/1997;35000;4;DEF;84;Celta de Vigo
+Isco;Alarcon;8;21/04/1992;60000;22;MIG;88;Real Betis
+Nabil;Fekir;8;18/07/1993;70000;8;MIG;89;Real Betis
+Ayoze;Perez;8;29/07/1993;50000;10;DAV;86;Real Betis

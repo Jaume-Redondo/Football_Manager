@@ -1,6 +1,8 @@
 package Codi;
 
 import java.io.*;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -105,10 +107,13 @@ public class Equips {
         ArrayList<Jugador> jugadors = new ArrayList<>();
         String linea;
 
+
         while ((linea = br.readLine()) != null) {
             String[] dades = linea.split(";");
-            Jugador j = new Jugador(dades[1], dades[2], Integer.parseInt(dades[3]), dades[4],
-                    Integer.parseInt(dades[5]), Integer.parseInt(dades[6]), dades[7], Integer.parseInt(dades[8]));
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+            LocalDate dataNaixement = LocalDate.parse(dades[3], formatter);
+            Jugador j = new Jugador(dades[0], dades[1],Integer.parseInt(dades[2]), dataNaixement,
+                    Integer.parseInt(dades[4]), Integer.parseInt(dades[5]), dades[6], Integer.parseInt(dades[7]));
             jugadors.add(j);
         }
         br.close();
@@ -126,7 +131,8 @@ public class Equips {
             String nom = dades[0];
             String cognom = dades[1];
             int numero = Integer.parseInt(dades[2]);
-            String dataNaixement = dades[3];
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+            LocalDate  dataNaixement = LocalDate.parse(dades[3], formatter);
             int salari = Integer.parseInt(dades[4]);
             int dorsal = Integer.parseInt(dades[5]);
             String posicio = dades[6];

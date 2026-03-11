@@ -30,9 +30,7 @@ public class Mercat {
                 int dia = Integer.parseInt(data_pro[0]);
                 int mes = Integer.parseInt(data_pro[1]);
                 int any = Integer.parseInt(data_pro[2]);
-                LocalDate data = LocalDate.of(any,mes,dia);
-                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-                String data_naixement = data.format(formatter);
+                LocalDate data_naixement = LocalDate.of(any,mes,dia);
 
                 if (dades[0].equals("J")) {
 

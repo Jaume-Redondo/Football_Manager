@@ -11,12 +11,13 @@ public class Jugador extends Persona {
 
     public Jugador() {}
 
-    public Jugador (String nom_persona, String cognom, int motivacio, String data_naixement, int sou_anual, int dorsal, String posicio, int qualitat) {
+    public Jugador (String nom_persona, String cognom, int motivacio, LocalDate  data_naixement, int sou_anual, int dorsal, String posicio, int qualitat) {
         super(nom_persona, cognom, motivacio, data_naixement, sou_anual);
         this.dorsal = dorsal;
         this.posicio = posicio;
         this.qualitat = qualitat;
     }
+
 
 
     public int getDorsal() {

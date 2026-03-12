@@ -65,7 +65,7 @@ public class Jugador extends Persona {
             String novaPosicio = "";
             do {
                 int pos = rand.nextInt(4);
-                switch (numero) {
+                switch (pos) {
                     case 0:
                         this.setPosicio("POR");
                         break;

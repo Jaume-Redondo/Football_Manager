@@ -12,13 +12,12 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) throws IOException {
 
-         ArrayList<Equip> equips = Equip.carregarEquips();
-         ArrayList<Jugador> jugadors = Equip.carregarJugadors();
-         Equip.afegirJugadorsEquips(jugadors, equips, Equip.obtenirFitxerJugadors());
-
-         /*for (Equip e : equips) {
+        ArrayList<Equip> equips = Equip.carregarEquips();
+        ArrayList<Jugador> jugadors = Equip.carregarJugadors();
+        Equip.afegirJugadorsEquips(jugadors, equips, Equip.obtenirFitxerJugadors());
+        for (Equip e : equips) {
             e.mostrarJugadors();
-        }*/
+        }
         Scanner sc = new Scanner(System.in);
         String login = "";
         boolean sortir = true;
@@ -41,7 +40,7 @@ public class Main {
                     case 1:
                         return;
                     case 2:
-                        return;
+                        altaEquip(equips);
                     case 3:
                         altaPersona();
                     case 4:
@@ -60,36 +59,9 @@ public class Main {
                     case 1:
                         return;
                     case 2:
-                        submenuManager();
-                        opcio = sc.nextInt();
-                        switch (opcio) {
-                            case 1:
-                                return;
-                            case 2:
-                                return;
-                            case 3:
-                                return;
-                            case 4:
-                                return;
-                        };
+                        return;
                     case 3:
-                        boolean existeix = false;
-                        sc.nextLine();
-                        do {
-                            System.out.println("Quin equip vols consultar?");
-                            String nom_equip = sc.nextLine();
-                            for (Equip e: equips) {
-                                if (nom_equip.equalsIgnoreCase(e.getNom_equip())) {
-                                    System.out.println( e.toString());
-                                    existeix = true;
-                                }
-
-                        }
-                            if (!existeix) {
-                                System.out.println("No s'ha trobat l'equip \"" + nom_equip + "\". Torna-ho a intentar.");
-                            }
-
-                        }while(!existeix);
+                        return;
                     case 4:
                         return;
                     case 5:
@@ -101,6 +73,7 @@ public class Main {
 
         } while (sortir);
     }
+
 
 
     private static String tipusLogin(String login) {
@@ -141,19 +114,6 @@ public class Main {
             System.out.println("-------------------------------------------------------");
 
         }
-    }
-
-    private static void submenuManager(){
-
-        System.out.println("Escull una opcio pel seu número ");
-        System.out.println("Gestionar el meu equip");
-        System.out.println("-------------------------------------------------------");
-        System.out.println("1- Donar de baixa l'equip");
-        System.out.println("2- Modificar president");
-        System.out.println("3- Destituir entrenador");
-        System.out.println("4- Fitxar jugador o entrenador");
-        System.out.println("0- Sortir");
-        System.out.println("-------------------------------------------------------");
     }
 
     private static void altaPersona() {
@@ -229,6 +189,80 @@ public class Main {
             } catch (IOException _) {
             }
         }
+    }
+
+    private static void altaEquip(ArrayList<Equip> equips) {
+        Scanner sc = new Scanner(System.in);
+        String nom_equip;
+        boolean existeix;
+        boolean estadiX = true;
+        boolean presidentX = true;
+        String estadi = "";
+        String president = "";
+
+        do {
+            existeix = false;
+
+            System.out.println("Nom complet de l'equip: ");
+            nom_equip = sc.nextLine();
+
+            for (Equip e : equips) {
+                if (nom_equip.equalsIgnoreCase(e.getNom_equip())) {
+                    System.out.println("Aquest equip ja existeix ");
+                    existeix = true;
+                    break;
+                }
+            }
+
+        } while (existeix);
+
+        System.out.println("Any de fundació ");
+        int any = sc.nextInt();
+        sc.nextLine();
+        System.out.println("Nom de la ciutat ");
+        String nom_ciutat = sc.nextLine();
+
+        System.out.println("Vols posar el nom de l'estadi? (S/N) ");
+        do {
+            String opcio_estadi = sc.nextLine();
+            if (opcio_estadi.equalsIgnoreCase("S")) {
+                System.out.println("Nom de l'estadi ");
+                estadi = sc.nextLine();
+                estadiX = true;
+                break;
+            } else if (sc.nextLine().equalsIgnoreCase("N")) {
+                estadiX = false;
+                break;
+            } else {
+                System.out.println("Opcio estadi no vàlida, escriu S o N");
+            }
+        } while (true);
+        System.out.println("Vols posar el nom del president (S/N) ");
+        do {
+            String opcio_president = sc.nextLine();
+            if (opcio_president.equalsIgnoreCase("S")) {
+                System.out.println("Nom del president ");
+                president = sc.nextLine();
+                presidentX = true;
+            } else if (opcio_president.equalsIgnoreCase("N")) {
+                presidentX = false;
+                break;
+            } else {
+                System.out.println("Opcio estadi no vàlida, escriu S o N");
+            }
+        } while (true);
+
+        Equip nouEquip;
+
+        String estadiFinal = estadiX ? estadi : null;
+        String presidentFinal = presidentX ? president : null;
+
+        nouEquip = new Equip(nom_equip, any, nom_ciutat, estadiFinal, presidentFinal);
+
+
+        equips.add(nouEquip);
+
+        System.out.println("Equip creat correctament!");
     }
 
 }

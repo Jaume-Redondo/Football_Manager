@@ -21,7 +21,7 @@ public class Equip {
         entrenador = new Entrenador();
     }
 
-    public Equips(String nom_equip, int any_fundacio, String ciutat, String nom_estadi, String nom_president) {
+    public Equip(String nom_equip, int any_fundacio, String ciutat, String nom_estadi, String nom_president) {
         this.nom_equip = nom_equip;
         this.any_fundacio = any_fundacio;
         this.ciutat = ciutat;
@@ -29,15 +29,15 @@ public class Equip {
         this.nom_president = nom_president;
     }
 
-    public Equips(String nom_equip, int any_fundacio, String ciutat, String nom_estadi) {
+    public Equip(String nom_equip, int any_fundacio, String ciutat, String nom_estadi) {
         this(nom_equip, any_fundacio, ciutat, nom_estadi, null);
     }
 
-    public Equips(String nom_equip, int any_fundacio, String ciutat, boolean dummy, String nom_president) {
+    public Equip(String nom_equip, int any_fundacio, String ciutat, boolean dummy, String nom_president) {
         this(nom_equip, any_fundacio, ciutat, null, nom_president);
     }
 
-    public Equips(String nom_equip, int any_fundacio, String ciutat) {
+    public Equip(String nom_equip, int any_fundacio, String ciutat) {
         this(nom_equip, any_fundacio, ciutat, null, null);
     }
 

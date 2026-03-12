@@ -17,8 +17,16 @@ public class Equip {
     private Entrenador entrenador;
 
     public Equip() {
-        jugadors = new ArrayList<>();
-        entrenador = new Entrenador();
+        this.jugadors = new ArrayList<>();
+        this.entrenador = new Entrenador();
+    }
+
+    public Equip(String nom_equip, int any_fundacio, String ciutat) {
+        this(nom_equip, any_fundacio, ciutat, null, null);
+    }
+
+    public Equip(String nom_equip, int any_fundacio, String ciutat, String nom_estadi) {
+        this(nom_equip, any_fundacio, ciutat, nom_estadi, null);
     }
 
     public Equip(String nom_equip, int any_fundacio, String ciutat, String nom_estadi, String nom_president) {
@@ -27,18 +35,6 @@ public class Equip {
         this.ciutat = ciutat;
         this.nom_estadi = nom_estadi;
         this.nom_president = nom_president;
-    }
-
-    public Equip(String nom_equip, int any_fundacio, String ciutat, String nom_estadi) {
-        this(nom_equip, any_fundacio, ciutat, nom_estadi, null);
-    }
-
-    public Equip(String nom_equip, int any_fundacio, String ciutat, boolean dummy, String nom_president) {
-        this(nom_equip, any_fundacio, ciutat, null, nom_president);
-    }
-
-    public Equip(String nom_equip, int any_fundacio, String ciutat) {
-        this(nom_equip, any_fundacio, ciutat, null, null);
     }
 
     public Equip(String nom_equip, int any_fundacio, String ciutat, String nom_estadi, int motivacio, String nom_president) {

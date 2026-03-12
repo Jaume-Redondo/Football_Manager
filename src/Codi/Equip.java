@@ -16,6 +16,14 @@ public class Equip {
     private ArrayList<Jugador> jugadors;
     private Entrenador entrenador;
 
+    public ArrayList<Jugador> getJugadors() {
+        return jugadors;
+    }
+
+    public void setJugadors(ArrayList<Jugador> jugadors) {
+        this.jugadors = jugadors;
+    }
+
     public Equip() {
         this.jugadors = new ArrayList<>();
         this.entrenador = new Entrenador();

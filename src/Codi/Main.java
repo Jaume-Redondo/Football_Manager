@@ -12,14 +12,12 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) throws IOException {
 
-        ArrayList<Equip> equips = Equip.carregarEquips();
-        ArrayList<Jugador> jugadors = Equip.carregarJugadors();
+        ArrayList<Equip> equipsInicials = Equip.carregarEquips();
+        ArrayList<Jugador> jugadorsInicials = Equip.carregarJugadors();
         boolean existeix;
         String nom_equip;
-        Equip.afegirJugadorsEquips(jugadors, equips, Equip.obtenirFitxerJugadors());
-        for (Equip e : equips) {
-            e.mostrarJugadors();
-        }
+        String nom_jugador;
+        Equip.afegirJugadorsEquips(jugadorsInicials, equipsInicials, Equip.obtenirFitxerJugadors());
         Scanner sc = new Scanner(System.in);
         String login = "";
         boolean sortir = true;
@@ -40,7 +38,7 @@ public class Main {
                     case 1:
                         return;
                     case 2:
-                        altaEquip(equips);
+                        altaEquip(equipsInicials);
                     case 3:
                         altaPersona();
                     case 4:
@@ -80,7 +78,7 @@ public class Main {
                             nom_equip = sc.nextLine();
                             existeix = false;
 
-                            for (Equip e : equips) {
+                            for (Equip e : equipsInicials) {
                                 if (nom_equip.equalsIgnoreCase(e.getNom_equip())) {
                                     System.out.println(e.toString());
                                     existeix = true;
@@ -94,6 +92,36 @@ public class Main {
                         } while (!existeix);
                         ;
                     case 4:
+                        System.out.println("De quin equip és el jugador que vols consultar?");
+                        sc.nextLine();
+                        nom_equip = sc.nextLine();
+                        existeix = false;
+
+                        do{
+                            for (Equip e : equipsInicials) {
+
+                                if (nom_equip.equalsIgnoreCase(e.getNom_equip())) {
+
+                                    for (Jugador j : e.getJugadors()) {
+
+                                        System.out.println(j.getNom_persona());
+                                    }
+                                    System.out.println("Quin jugador vols consultar?");
+                                    nom_jugador = sc.nextLine();
+
+                                        for (Jugador j : e.getJugadors()) {
+                                            if (nom_jugador.equalsIgnoreCase(j.getNom_persona())) {
+                                                System.out.println(j.toString());
+                                            }
+                                        }
+                                    existeix = true;
+                                }
+                            }
+                            if (!existeix) {
+                                System.out.println("No s'ha trobat l'equip \"" + nom_equip + "\". Torna-ho a intentar.");
+                            }
+                            
+                        }while (!existeix);
 
                     case 5:
                         return;

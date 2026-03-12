@@ -14,6 +14,8 @@ public class Main {
 
         ArrayList<Equip> equips = Equip.carregarEquips();
         ArrayList<Jugador> jugadors = Equip.carregarJugadors();
+        boolean existeix;
+        String nom_equip;
         Equip.afegirJugadorsEquips(jugadors, equips, Equip.obtenirFitxerJugadors());
         for (Equip e : equips) {
             e.mostrarJugadors();
@@ -28,8 +30,6 @@ public class Main {
 
         do {
             menu(login);
-
-            System.out.println("Escull una opcio pel seu número ");
             int opcio = sc.nextInt();
 
             if (opcio == 0) {
@@ -59,11 +59,42 @@ public class Main {
                     case 1:
                         return;
                     case 2:
+                        submenuManager();
+                        opcio = sc.nextInt();
+                        switch (opcio) {
+                            case 1:
+                                return;
+                            case 2:
+                                return;
+                            case 3:
+                                return;
+                            case 4:
+                                return;
+                        }
+                        ;
                         return;
                     case 3:
-                        return;
+                        do {
+                            System.out.println("Quin equip vols consultar?");
+                            sc.nextLine();
+                            nom_equip = sc.nextLine();
+                            existeix = false;
+
+                            for (Equip e : equips) {
+                                if (nom_equip.equalsIgnoreCase(e.getNom_equip())) {
+                                    System.out.println(e.toString());
+                                    existeix = true;
+                                }
+                            }
+
+                            if (!existeix) {
+                                System.out.println("No s'ha trobat l'equip \"" + nom_equip + "\". Torna-ho a intentar.");
+                            }
+
+                        } while (!existeix);
+                        ;
                     case 4:
-                        return;
+
                     case 5:
                         return;
                     case 6:
@@ -74,6 +105,17 @@ public class Main {
         } while (sortir);
     }
 
+    private static void submenuManager() {
+        System.out.println("Team Manager:");
+        System.out.println("-------------------------------------------------------");
+        System.out.println("1- Donar de baixa l'equip");
+        System.out.println("2- Modificar president/a");
+        System.out.println("3- Destituir entrenador/a");
+        System.out.println("4- Fitxar jugador/a o entrenador/a");
+        System.out.println("0- Sortir");
+        System.out.println("-------------------------------------------------------");
+        System.out.println("Escull una opcio pel seu número ");
+    }
 
 
     private static String tipusLogin(String login) {
@@ -88,10 +130,10 @@ public class Main {
 
     private static void menu(String login) {
         System.out.println("Welcome to Politècnics Football Manager:");
+        System.out.println("-------------------------------------------------------");
+        System.out.println("1- Veure classificació lliga actual");
 
         if (login.equalsIgnoreCase("admin")) {
-            System.out.println("-------------------------------------------------------");
-            System.out.println("1- Veure classificació lliga actual");
             System.out.println("2- Donar d'alta equip");
             System.out.println("3- Donar d'alta jugador/a o entrenador/a");
             System.out.println("4- Consultar dades equip");
@@ -103,8 +145,6 @@ public class Main {
             System.out.println("-------------------------------------------------------");
 
         } else {
-            System.out.println("-------------------------------------------------------");
-            System.out.println("1- Veure classificació lliga actual");
             System.out.println("2- Gestionar el meu equip");
             System.out.println("3- Consultar dades equip");
             System.out.println("4- Consultar dades jugador/a equip");
@@ -114,6 +154,7 @@ public class Main {
             System.out.println("-------------------------------------------------------");
 
         }
+        System.out.println("Escull una opcio pel seu número ");
     }
 
     private static void altaPersona() {

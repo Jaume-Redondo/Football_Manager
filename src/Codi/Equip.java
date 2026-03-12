@@ -6,7 +6,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-public class Equips {
+public class Equip {
     private String nom_equip;
     private int any_fundacio;
     private String ciutat;
@@ -16,7 +16,7 @@ public class Equips {
     private ArrayList<Jugador> jugadors;
     private Entrenador entrenador;
 
-    public Equips() {
+    public Equip() {
         jugadors = new ArrayList<>();
         entrenador = new Entrenador();
     }
@@ -41,7 +41,7 @@ public class Equips {
         this(nom_equip, any_fundacio, ciutat, null, null);
     }
 
-    public Equips(String nom_equip, int any_fundacio, String ciutat, String nom_estadi, int motivacio, String nom_president) {
+    public Equip(String nom_equip, int any_fundacio, String ciutat, String nom_estadi, int motivacio, String nom_president) {
         this.nom_equip = nom_equip;
         this.any_fundacio = any_fundacio;
         this.ciutat = ciutat;
@@ -150,14 +150,14 @@ public class Equips {
         }
     }
 
-    public static ArrayList<Equips> carregarEquips() throws IOException {
+    public static ArrayList<Equip> carregarEquips() throws IOException {
         BufferedReader br = new BufferedReader(new FileReader("src/Informacio/equips.csv"));
-        ArrayList<Equips> equips = new ArrayList<>();
+        ArrayList<Equip> equips = new ArrayList<>();
         String linea;
 
         while ((linea = br.readLine()) != null) {
             String[] dades = linea.split(";");
-            Equips e = new Equips(dades[0], Integer.parseInt(dades[1]), dades[2], dades[3], Integer.parseInt(dades[4]), dades[5]);
+            Equip e = new Equip(dades[0], Integer.parseInt(dades[1]), dades[2], dades[3], Integer.parseInt(dades[4]), dades[5]);
             equips.add(e);
         }
         br.close();
@@ -182,7 +182,7 @@ public class Equips {
         return jugadors;
     }
 
-    public static void afegirJugadorsEquips(ArrayList<Jugador> jugadors, ArrayList<Equips> equips, String fitxerJugadors) throws IOException {
+    public static void afegirJugadorsEquips(ArrayList<Jugador> jugadors, ArrayList<Equip> equips, String fitxerJugadors) throws IOException {
         BufferedReader br = new BufferedReader(new FileReader(fitxerJugadors));
         String linea;
 
@@ -203,7 +203,7 @@ public class Equips {
             Jugador jugador = new Jugador(nom, cognom, numero, dataNaixement, salari, dorsal, posicio, valoracio);
 
             boolean agregat = false;
-            for (Equips e : equips) {
+            for (Equip e : equips) {
                 if (e.nom_equip.equals(nomEquip)) {
                     e.afegirJugador(jugador);
                     agregat = true;
@@ -220,5 +220,25 @@ public class Equips {
 
     public static String obtenirFitxerJugadors() {
         return "src/Informacio/jugadors_equips.csv";
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Nom equip: ").append(nom_equip).append("\n");
+        sb.append("Any fundació: ").append(any_fundacio).append("\n");
+        sb.append("Ciutat: ").append(ciutat).append("\n");
+        sb.append("Motivació: ").append(motivacio).append("\n");
+        sb.append("Nom estadi: ").append(nom_estadi).append("\n");
+        sb.append("Nom president: ").append(nom_president).append("\n");
+        sb.append("Jugadors: ");
+
+        for (int i = 0; i < jugadors.size(); i++) {
+            sb.append(jugadors.get(i).getNom_persona());
+            if (i < jugadors.size() - 1) {
+                sb.append(", ");
+            }
+        }
+        return sb.toString();
     }
 }

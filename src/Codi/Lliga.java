@@ -45,7 +45,7 @@ public class Lliga {
         System.out.println("Com es diu el president?");
         String nom_president = sc.nextLine();
 
-        Equips equips = new Equips(nom_equip, any, ciutat, estadi, motivacio, nom_president);
+        Equip equips = new Equip(nom_equip, any, ciutat, estadi, motivacio, nom_president);
         System.out.println("Equip afegit correctament: " + nom_equip);
     }
 

@@ -6,17 +6,19 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.Objects;
 import java.util.Random;
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) throws IOException {
 
-        ArrayList<Equips> equips = Equips.carregarEquips();
-        ArrayList<Jugador> jugadors = Equips.carregarJugadors();
-        Equips.afegirJugadorsEquips(jugadors, equips, Equips.obtenirFitxerJugadors());
+         ArrayList<Equip> equips = Equip.carregarEquips();
+         ArrayList<Jugador> jugadors = Equip.carregarJugadors();
+         Equip.afegirJugadorsEquips(jugadors, equips, Equip.obtenirFitxerJugadors());
 
+         /*for (Equip e : equips) {
+            e.mostrarJugadors();
+        }*/
         Scanner sc = new Scanner(System.in);
         String login = "";
         boolean sortir = true;
@@ -39,84 +41,7 @@ public class Main {
                     case 1:
                         return;
                     case 2:
-                        String nom_equip;
-                        boolean existeix;
-                        boolean estadiX = true;
-                        boolean presidentX = true;
-                        String estadi = "";
-                        String president = "";
-
-                        do {
-                            existeix = false;
-
-                            System.out.println("Nom complet de l'equip: ");
-                            sc.nextLine();
-                            nom_equip = sc.nextLine();
-
-                            for (Equips e : equips) {
-                                if (nom_equip.equalsIgnoreCase(e.getNom_equip())) {
-                                    System.out.println("Aquest equip ja existeix ");
-                                    existeix = true;
-                                    break;
-                                }
-                            }
-                        } while (existeix);
-
-                        System.out.println("Any de fundació ");
-                        int any = sc.nextInt();
-                        System.out.println("Nom de la ciutat ");
-                        String nom_ciutat = sc.nextLine();
-                        System.out.println("Vols posar el nom de l'estadi? (S/N) ");
-                        do {
-                            String opcio_estadi = sc.nextLine().trim();
-                            while (!opcio_estadi.equalsIgnoreCase("S") && !(opcio_estadi.equalsIgnoreCase("N"))) {
-                                if (sc.nextLine().equalsIgnoreCase("S")) {
-                                    System.out.println("Nom de l'estadi ");
-                                    estadi = sc.nextLine();
-                                } else if (sc.nextLine().equalsIgnoreCase("N")) {
-                                    estadiX = false;
-
-                                }
-                            }
-
-                            do {
-                                opcio_estadi = sc.nextLine().trim();
-                                if (opcio_estadi.equalsIgnoreCase("S")) {
-                                    System.out.println("Nom de l'estadi: ");
-                                    estadi = sc.nextLine();
-                                    estadiX = true;
-                                    break;
-                                } else if (opcio_estadi.equalsIgnoreCase("N")) {
-                                    estadiX = false;
-                                    break;
-                                } else {
-                                    System.out.println("Opció no vàlida, introdueix S o N");
-                                }
-                            } while (true);
-
-                            System.out.println("Vols posar el nom del president (S/N) ");
-                            String opcio_president = sc.nextLine();
-                            while (!opcio_president.equalsIgnoreCase("S") && !(opcio_president.equalsIgnoreCase("N"))) {
-                                if (sc.nextLine().equalsIgnoreCase("S")) {
-                                    System.out.println("Nom del president ");
-                                    president = sc.nextLine();
-                                } else if (sc.nextLine().equalsIgnoreCase("N")) {
-                                    presidentX = false;
-                                }
-                            }
-
-                            if ((estadiX) && (presidentX)) {
-                                Equips e = new Equips(nom_equip, any, nom_ciutat, estadi, president);
-                            } else if (!estadiX) {
-                                Equips e = new Equips(nom_equip, any, nom_ciutat, president);
-
-                            } else if ((!presidentX)) {
-                                Equips e = new Equips(nom_equip, any, nom_ciutat, estadi);
-
-                            }
-                        } while (sortir);
-
-
+                        return;
                     case 3:
                         altaPersona();
                     case 4:
@@ -135,9 +60,36 @@ public class Main {
                     case 1:
                         return;
                     case 2:
-                        return;
+                        submenuManager();
+                        opcio = sc.nextInt();
+                        switch (opcio) {
+                            case 1:
+                                return;
+                            case 2:
+                                return;
+                            case 3:
+                                return;
+                            case 4:
+                                return;
+                        };
                     case 3:
-                        return;
+                        boolean existeix = false;
+                        sc.nextLine();
+                        do {
+                            System.out.println("Quin equip vols consultar?");
+                            String nom_equip = sc.nextLine();
+                            for (Equip e: equips) {
+                                if (nom_equip.equalsIgnoreCase(e.getNom_equip())) {
+                                    System.out.println( e.toString());
+                                    existeix = true;
+                                }
+
+                        }
+                            if (!existeix) {
+                                System.out.println("No s'ha trobat l'equip \"" + nom_equip + "\". Torna-ho a intentar.");
+                            }
+
+                        }while(!existeix);
                     case 4:
                         return;
                     case 5:
@@ -189,6 +141,19 @@ public class Main {
             System.out.println("-------------------------------------------------------");
 
         }
+    }
+
+    private static void submenuManager(){
+
+        System.out.println("Escull una opcio pel seu número ");
+        System.out.println("Gestionar el meu equip");
+        System.out.println("-------------------------------------------------------");
+        System.out.println("1- Donar de baixa l'equip");
+        System.out.println("2- Modificar president");
+        System.out.println("3- Destituir entrenador");
+        System.out.println("4- Fitxar jugador o entrenador");
+        System.out.println("0- Sortir");
+        System.out.println("-------------------------------------------------------");
     }
 
     private static void altaPersona() {

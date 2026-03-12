@@ -14,7 +14,8 @@ public class Main {
 
         ArrayList<Equip> equipsInicials = Equip.carregarEquips();
         ArrayList<Jugador> jugadorsInicials = Equip.carregarJugadors();
-        boolean existeix;
+        boolean existeixEquip;
+        boolean existeixJugador;
         String nom_equip;
         String nom_jugador;
         Equip.afegirJugadorsEquips(jugadorsInicials, equipsInicials, Equip.obtenirFitxerJugadors());
@@ -76,53 +77,65 @@ public class Main {
                             System.out.println("Quin equip vols consultar?");
                             sc.nextLine();
                             nom_equip = sc.nextLine();
-                            existeix = false;
+                            existeixEquip = false;
 
                             for (Equip e : equipsInicials) {
                                 if (nom_equip.equalsIgnoreCase(e.getNom_equip())) {
                                     System.out.println(e.toString());
-                                    existeix = true;
+                                    existeixEquip = true;
                                 }
                             }
 
-                            if (!existeix) {
+                            if (!existeixEquip) {
                                 System.out.println("No s'ha trobat l'equip \"" + nom_equip + "\". Torna-ho a intentar.");
                             }
 
-                        } while (!existeix);
+                        } while (!existeixEquip);
                         ;
                     case 4:
                         System.out.println("De quin equip és el jugador que vols consultar?");
                         sc.nextLine();
                         nom_equip = sc.nextLine();
-                        existeix = false;
 
-                        do{
+                        do {
+                            existeixEquip = false;
+
                             for (Equip e : equipsInicials) {
 
                                 if (nom_equip.equalsIgnoreCase(e.getNom_equip())) {
+                                    existeixEquip = true;
 
+                                    System.out.println("Jugadors del club " + e.getNom_equip());
                                     for (Jugador j : e.getJugadors()) {
-
                                         System.out.println(j.getNom_persona());
                                     }
-                                    System.out.println("Quin jugador vols consultar?");
-                                    nom_jugador = sc.nextLine();
+
+                                    do {
+                                        System.out.println("Quin jugador vols consultar?");
+                                        nom_jugador = sc.nextLine();
+                                        existeixJugador = false;
 
                                         for (Jugador j : e.getJugadors()) {
                                             if (nom_jugador.equalsIgnoreCase(j.getNom_persona())) {
+                                                existeixJugador = true;
                                                 System.out.println(j.toString());
                                             }
                                         }
-                                    existeix = true;
+
+                                        if (!existeixJugador) {
+                                            System.out.println("No s'ha trobat el jugador. Torna-ho a intentar.");
+                                        }
+
+                                    } while (!existeixJugador);
                                 }
                             }
-                            if (!existeix) {
-                                System.out.println("No s'ha trobat l'equip \"" + nom_equip + "\". Torna-ho a intentar.");
-                            }
-                            
-                        }while (!existeix);
 
+                            if (!existeixEquip) {
+                                System.out.println("No s'ha trobat l'equip \"" + nom_equip + "\". Torna-ho a intentar.");
+                                nom_equip = sc.nextLine();
+                            }
+
+                        } while (!existeixEquip);
                     case 5:
                         return;
                     case 6:
@@ -130,7 +143,7 @@ public class Main {
                 }
             }
 
-        } while (sortir);
+        } while (!sortir);
     }
 
     private static void submenuManager() {

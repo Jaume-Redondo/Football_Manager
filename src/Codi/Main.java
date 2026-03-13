@@ -21,7 +21,6 @@ public class Main {
         boolean sortir = true;
 
 
-
         login = tipusLogin(login);
 
         System.out.println("Welcome to Politècnics Football Manager:");
@@ -34,70 +33,76 @@ public class Main {
                 sortir = false;
             }
 
-                if (login.equalsIgnoreCase("admin")) {
-                    switch (opcio) {
-                        case 1:
-                            break;
-                        case 2:
-                            altaEquip(equipsInicials);
-                            break;
-                        case 3:
-                            altaPersona();
-                            break;
-                        case 4:
-                            break;
-                        case 5:
-                            break;
-                        case 6:
-                            break;
-                        case 7:
-                            break;
-                        case 8:
-                            break;
-                    }
-                } else {
-                    switch (opcio) {
-                        case 1:
-                            //falta
-                            clasificacioLligaActual();
-                            break;
-                        case 2:
-                            submenuManager();
-                            opcio = sc.nextInt();
-                            switch (opcio) {
-                                case 1:
-                                    //falta
-                                    donarBaixaEquip(equipsInicials);
-                                    break;
-                                case 2:
-                                    //falta
-                                    modificarPresident(equipsInicials);
-                                    break;
-                                case 3:
-                                    //falta
-                                    destituirEntrenador();
-                                    break;
-                                case 4:
-                                    //falta
-                                    fitxarPersona(personesMercat);
-                                    break;
-                            }
-                            break;
-                        case 3:
-                            consultarDadesEquips(equipsInicials);
-                            break;
-                        case 4:
-                            consultarDadesJugador(equipsInicials, jugadorsInicials);
-                            break;
-                        case 5:
-                            transferirJugador(equipsInicials,jugadorsInicials);
-                            break;
-                        case 6:
-                            //falta
-                            desarDadesEquips();
-                            break;
-                    }
+            if (login.equalsIgnoreCase("admin")) {
+                switch (opcio) {
+                    case 1:
+                        clasificacioLligaActual();
+                        break;
+                    case 2:
+                        altaEquip(equipsInicials);
+                        break;
+                    case 3:
+                        altaPersona();
+                        break;
+                    case 4:
+                        consultarDadesEquips(equipsInicials);
+                        break;
+                    case 5:
+                        consultarDadesJugador(equipsInicials, jugadorsInicials);
+                        break;
+                    case 6:
+                        break;
+                    case 7:
+                        Persona.entrenar();
+                        break;
+                    case 8:
+                        //falta
+                        desarDadesEquips();
+                        break;
                 }
+            } else {
+                switch (opcio) {
+                    case 1:
+                        //falta
+                        clasificacioLligaActual();
+                        break;
+                    case 2:
+                        submenuManager();
+                        opcio = sc.nextInt();
+                        switch (opcio) {
+                            case 1:
+                                //falta
+                                donarBaixaEquip(equipsInicials);
+                                break;
+                            case 2:
+                                //falta
+                                modificarPresident(equipsInicials);
+                                break;
+                            case 3:
+                                //falta
+                                destituirEntrenador();
+                                break;
+                            case 4:
+                                //falta
+                                fitxarPersona(personesMercat);
+                                break;
+                        }
+                        break;
+                    case 3:
+                        consultarDadesEquips(equipsInicials);
+                        break;
+                    case 4:
+                        consultarDadesJugador(equipsInicials, jugadorsInicials);
+                        break;
+                    case 5:
+                        transferirJugador(equipsInicials, jugadorsInicials);
+                        break;
+                    case 6:
+                        //falta
+                        desarDadesEquips();
+                        break;
+                }
+            }
         } while (sortir);
     }
 
@@ -154,7 +159,7 @@ public class Main {
                             }
                         }
 
-                        if(jugadorTransferir != null) {
+                        if (jugadorTransferir != null) {
                             e.getJugadors().remove(jugadorTransferir);
                             equipDesti.getJugadors().add(jugadorTransferir);
                         }
@@ -441,7 +446,7 @@ public class Main {
         } while (!existeixEquip);
     }
 
-    private static void consultarDadesEquips(ArrayList<Equip> equipsInicials){
+    private static void consultarDadesEquips(ArrayList<Equip> equipsInicials) {
         Scanner sc = new Scanner(System.in);
         String nom_equip;
         boolean existeixEquip;

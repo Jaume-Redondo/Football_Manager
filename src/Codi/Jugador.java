@@ -69,19 +69,19 @@ public class Jugador extends Persona {
                 int pos = rand.nextInt(4);
                 switch (pos) {
                     case 0:
-                        novaPosicio=("POR");
+                        novaPosicio = ("POR");
                         break;
                     case 1:
-                        novaPosicio=("DEF");
+                        novaPosicio = ("DEF");
                         break;
                     case 2:
-                        novaPosicio=("MIG");
+                        novaPosicio = ("MIG");
                         break;
                     case 3:
-                        novaPosicio=("DAV");
+                        novaPosicio = ("DAV");
                         break;
                     default:
-                        novaPosicio=posicioActual;
+                        novaPosicio = posicioActual;
                 }
             } while (posicioActual.equals(novaPosicio));
 

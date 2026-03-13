@@ -399,18 +399,12 @@ public class Main {
 
     private static void consultarDadesJugador(ArrayList<Equip> equipsInicials, ArrayList<Jugador> jugadorsInicials) {
         Scanner sc = new Scanner(System.in);
-        Equip equipBuscat = null;
-        do {
-            System.out.println("De quin equip és el jugador?");
-            String nom_equip = sc.nextLine();
-            equipBuscat = Equip.buscarEquip(equipsInicials, nom_equip);
-            if (equipBuscat == null) {
-                System.out.println("Aquest equip no existeix. Torna-ho a provar.");
-            }
-        } while (equipBuscat == null);
 
-        System.out.println("Jugadors del club " + equipBuscat.getNom_equip() + ":");
-        for (Jugador j : equipBuscat.getJugadors()) {
+        Equip equipJugador = Equip.equipJugador(equipsInicials);
+        System.out.println("Has seleccionat l'equip: " + equipJugador.getNom_equip());
+
+        System.out.println("Jugadors del club " + equipJugador.getNom_equip() + ":");
+        for (Jugador j : equipJugador.getJugadors()) {
             System.out.println(j.getNom_persona());
         }
 

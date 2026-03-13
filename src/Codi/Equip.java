@@ -256,4 +256,20 @@ public class Equip {
         }
         return null;
     }
+
+    public static Equip equipJugador(ArrayList<Equip> equips) {
+        Scanner sc = new Scanner(System.in);
+        Equip equipBuscat = null;
+
+        do {
+            System.out.println("De quin equip és el jugador?");
+            String nom_equip = sc.nextLine();
+            equipBuscat = buscarEquip(equips, nom_equip);
+            if (equipBuscat == null) {
+                System.out.println("Aquest equip no existeix. Torna-ho a provar.");
+            }
+        } while (equipBuscat == null);
+
+        return equipBuscat;
+    }
 }

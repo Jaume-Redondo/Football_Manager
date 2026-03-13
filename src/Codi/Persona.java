@@ -1,6 +1,7 @@
 package Codi;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 
 public class Persona {
     protected String nom_persona;
@@ -60,7 +61,18 @@ public class Persona {
         this.sou_anual = sou_anual;
     }
 
-    public void entrenar() {
-        double motivacio = getMotivacio() + 0.2;
+    public static void entrenar() {
+        ArrayList<Persona> mercat = Mercat.llegirMercat();
+
+        for (int i = 0; i < mercat.size(); i++) {
+
+            if (mercat.get(i) instanceof Jugador) {
+                Jugador j = (Jugador) mercat.get(i);
+                j.canviarDePosicio();
+            } else if (mercat.get(i) instanceof Entrenador) {
+                Entrenador e = (Entrenador) mercat.get(i);
+                e.incrementarSou();
+            }
+        }
     }
 }

@@ -14,12 +14,13 @@ public class Main {
 
         ArrayList<Equip> equipsInicials = Equip.carregarEquips();
         ArrayList<Jugador> jugadorsInicials = Equip.carregarJugadors();
+        ArrayList<Persona> personesMercat = Mercat.llegirMercat();
         Equip.afegirJugadorsEquips(jugadorsInicials, equipsInicials, Equip.obtenirFitxerJugadors());
         Scanner sc = new Scanner(System.in);
         String login = "";
         boolean sortir = true;
 
-        ArrayList<Persona> mercat = Mercat.llegirMercat();
+
 
         login = tipusLogin(login);
 
@@ -65,12 +66,20 @@ public class Main {
                             opcio = sc.nextInt();
                             switch (opcio) {
                                 case 1:
+                                    //falta
+                                    donarBaixaEquip(equipsInicials);
                                     break;
                                 case 2:
+                                    //falta
+                                    modificarPresident(equipsInicials);
                                     break;
                                 case 3:
+                                    //falta
+                                    destituirEntrenador();
                                     break;
                                 case 4:
+                                    //falta
+                                    fitxarPersona(personesMercat);
                                     break;
                             }
                             break;
@@ -90,12 +99,6 @@ public class Main {
                     }
                 }
         } while (sortir);
-    }
-
-    private static void clasificacioLligaActual() {
-    }
-
-    private static void desarDadesEquips() {
     }
 
     private static void transferirJugador(ArrayList<Equip> equipsInicials, ArrayList<Jugador> jugadorsInicials) {
@@ -172,8 +175,6 @@ public class Main {
         } while (!existeixEquip);
     }
 
-
-
     private static String tipusLogin(String login) {
         Scanner sc = new Scanner(System.in);
         System.out.println("Hola! Escull que tipus d'usuaris vols (admin o gestor)");
@@ -225,6 +226,9 @@ public class Main {
         System.out.println("0- Sortir");
         System.out.println("-------------------------------------------------------");
         System.out.println("Escull una opcio pel seu número ");
+    }
+
+    private static void clasificacioLligaActual() {
     }
 
     private static void altaEquip(ArrayList<Equip> equips) {
@@ -395,8 +399,6 @@ public class Main {
         boolean existeixEquip;
         boolean existeixJugador;
 
-
-
         do {
             existeixEquip = false;
 
@@ -449,6 +451,7 @@ public class Main {
             nom_equip = sc.nextLine();
             existeixEquip = false;
 
+            //Buscar equipo
             for (Equip e : equipsInicials) {
                 if (nom_equip.equalsIgnoreCase(e.getNom_equip())) {
                     System.out.println(e.toString());
@@ -462,6 +465,22 @@ public class Main {
             }
 
         } while (!existeixEquip);
+    }
+
+    private static void desarDadesEquips() {
+    }
+
+    private static void donarBaixaEquip(ArrayList<Equip> equipsInicials) {
+
+    }
+
+    private static void modificarPresident(ArrayList<Equip> equipsInicials) {
+    }
+
+    private static void destituirEntrenador() {
+    }
+
+    private static void fitxarPersona(ArrayList<Persona> personesMercat) {
     }
 
 }

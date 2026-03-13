@@ -14,9 +14,6 @@ public class Main {
 
         ArrayList<Equip> equipsInicials = Equip.carregarEquips();
         ArrayList<Jugador> jugadorsInicials = Equip.carregarJugadors();
-        boolean existeixEquip;
-        String nom_equip;
-        String nom_jugador;
         Equip.afegirJugadorsEquips(jugadorsInicials, equipsInicials, Equip.obtenirFitxerJugadors());
         Scanner sc = new Scanner(System.in);
         String login = "";
@@ -76,7 +73,6 @@ public class Main {
                                 case 4:
                                     break;
                             }
-                            ;
                             break;
                         case 3:
                             consultarDadesEquips(equipsInicials);
@@ -85,8 +81,7 @@ public class Main {
                             consultarDadesJugador(equipsInicials, jugadorsInicials);
                             break;
                         case 5:
-                            //falta
-                            transferirJugador();
+                            transferirJugador(equipsInicials,jugadorsInicials);
                             break;
                         case 6:
                             //falta
@@ -103,8 +98,80 @@ public class Main {
     private static void desarDadesEquips() {
     }
 
-    private static void transferirJugador() {
+    private static void transferirJugador(ArrayList<Equip> equipsInicials, ArrayList<Jugador> jugadorsInicials) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("De quin equip és el jugador que vols transferir?");
+        String nom_equip = sc.nextLine();
+        boolean existeixEquip;
+        boolean existeixSegonEquip;
+        boolean existeixJugador;
+
+        do {
+            existeixEquip = false;
+            for (Equip e : equipsInicials) {
+
+                if (nom_equip.equalsIgnoreCase(e.getNom_equip())) {
+                    existeixEquip = true;
+
+                    System.out.println("Jugadors del club " + e.getNom_equip() + ":");
+                    for (Jugador j : e.getJugadors()) {
+                        System.out.println(j.getNom_persona());
+                    }
+
+                    do {
+                        System.out.println("Quin jugador vols transferir?");
+                        String nom_jugador = sc.nextLine();
+                        existeixJugador = false;
+                        Jugador jugadorTransferir = null;
+                        Equip equipDesti = null;
+
+                        for (Jugador j : e.getJugadors()) {
+                            if (nom_jugador.equalsIgnoreCase(j.getNom_persona())) {
+                                existeixJugador = true;
+                                jugadorTransferir = j;
+
+                                do {
+                                    System.out.println("A quin equip el vols transferir?");
+                                    String nomSegonEquip = sc.nextLine();
+                                    existeixSegonEquip = false;
+
+                                    for (Equip equip : equipsInicials) {
+
+                                        if (nomSegonEquip.equalsIgnoreCase(equip.getNom_equip())) {
+                                            existeixSegonEquip = true;
+                                            equipDesti = equip;
+                                        }
+                                    }
+
+                                    if (!existeixSegonEquip) {
+                                        System.out.println("No s'ha trobat l'equip \"" + nomSegonEquip + "\". Torna-ho a intentar.");
+                                    }
+
+                                } while (!existeixSegonEquip);
+                            }
+                        }
+
+                        if(jugadorTransferir != null) {
+                            e.getJugadors().remove(jugadorTransferir);
+                            equipDesti.getJugadors().add(jugadorTransferir);
+                        }
+
+                        if (!existeixJugador) {
+                            System.out.println("No s'ha trobat al Jugador \"" + nom_jugador + "\". Torna-ho a intentar.");
+                        }
+
+                    } while (!existeixJugador);
+                }
+            }
+
+            if (!existeixEquip) {
+                System.out.println("No s'ha trobat l'equip \"" + nom_equip + "\". Torna-ho a intentar.");
+                nom_equip = sc.nextLine();
+            }
+
+        } while (!existeixEquip);
     }
+
 
 
     private static String tipusLogin(String login) {
@@ -327,6 +394,8 @@ public class Main {
         String nom_equip = sc.nextLine();
         boolean existeixEquip;
         boolean existeixJugador;
+
+
 
         do {
             existeixEquip = false;

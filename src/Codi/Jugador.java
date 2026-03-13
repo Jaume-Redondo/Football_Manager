@@ -1,5 +1,6 @@
 package Codi;
 
+import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
 import java.time.LocalDate;
@@ -91,5 +92,16 @@ public class Jugador extends Persona {
 
             System.out.println("Canvi de posició! Ara juga de " + this.getPosicio() + " i la seva qualitat augmenta a " + this.getQualitat());
         }
+    }
+
+    public static Jugador buscarJugador(ArrayList<Jugador> jugadors, String nom_jugador) {
+
+        for (Jugador j : jugadors) {
+
+            if (nom_jugador.equalsIgnoreCase(j.getNom_persona())) {
+                return j;
+            }
+        }
+        return null;
     }
 }

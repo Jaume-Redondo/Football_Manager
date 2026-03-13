@@ -245,4 +245,15 @@ public class Equip {
         }
         return sb.toString();
     }
+
+    public static Equip buscarEquip(ArrayList<Equip> equips, String nom_equip) {
+
+        for (Equip e : equips) {
+
+            if (nom_equip.equalsIgnoreCase(e.getNom_equip())) {
+                return e;
+            }
+        }
+        return null;
+    }
 }

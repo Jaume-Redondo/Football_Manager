@@ -399,51 +399,33 @@ public class Main {
 
     private static void consultarDadesJugador(ArrayList<Equip> equipsInicials, ArrayList<Jugador> jugadorsInicials) {
         Scanner sc = new Scanner(System.in);
-        System.out.println("De quin equip és el jugador?");
-        String nom_equip = sc.nextLine();
-        boolean existeixEquip;
-        boolean existeixJugador;
-
+        Equip equipBuscat = null;
         do {
-            existeixEquip = false;
-
-            for (Equip e : equipsInicials) {
-
-                if (nom_equip.equalsIgnoreCase(e.getNom_equip())) {
-                    existeixEquip = true;
-
-                    System.out.println("Jugadors del club " + e.getNom_equip() + ":");
-                    for (Jugador j : e.getJugadors()) {
-                        System.out.println(j.getNom_persona());
-                    }
-
-                    do {
-                        System.out.println("Quin jugador vols consultar?");
-                        String nom_jugador = sc.nextLine();
-                        existeixJugador = false;
-
-                        for (Jugador j : e.getJugadors()) {
-                            if (nom_jugador.equalsIgnoreCase(j.getNom_persona())) {
-                                existeixJugador = true;
-                                System.out.println(j.toString());
-                                System.out.println("\n");
-                            }
-                        }
-
-                        if (!existeixJugador) {
-                            System.out.println("No s'ha trobat el jugador. Torna-ho a intentar.");
-                        }
-
-                    } while (!existeixJugador);
-                }
+            System.out.println("De quin equip és el jugador?");
+            String nom_equip = sc.nextLine();
+            equipBuscat = Equip.buscarEquip(equipsInicials, nom_equip);
+            if (equipBuscat == null) {
+                System.out.println("Aquest equip no existeix. Torna-ho a provar.");
             }
+        } while (equipBuscat == null);
 
-            if (!existeixEquip) {
-                System.out.println("No s'ha trobat l'equip \"" + nom_equip + "\". Torna-ho a intentar.");
-                nom_equip = sc.nextLine();
+        System.out.println("Jugadors del club " + equipBuscat.getNom_equip() + ":");
+        for (Jugador j : equipBuscat.getJugadors()) {
+            System.out.println(j.getNom_persona());
+        }
+
+        Jugador jugadorBuscat = null;
+        do {
+            System.out.println("Quin jugador vols consultar?");
+            String nom_jugador = sc.nextLine();
+            jugadorBuscat = Jugador.buscarJugador(jugadorsInicials, nom_jugador);
+            if (jugadorBuscat == null) {
+                System.out.println("Aquest jugador no existeix. Torna-ho a provar.");
             }
+        } while (jugadorBuscat == null);
 
-        } while (!existeixEquip);
+        System.out.println(jugadorBuscat.toString());
+        System.out.println("\n");
     }
 
     private static void consultarDadesEquips(ArrayList<Equip> equipsInicials) {

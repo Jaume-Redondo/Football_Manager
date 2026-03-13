@@ -26,8 +26,9 @@ public class Main {
 
         login = tipusLogin(login);
 
+        System.out.println("Welcome to Politècnics Football Manager:");
+
         do {
-            System.out.println("Welcome to Politècnics Football Manager:");
             menu(login);
             int opcio = sc.nextInt();
 
@@ -61,6 +62,7 @@ public class Main {
                         case 1:
                             //falta
                             clasificacioLligaActual();
+                            break;
                         case 2:
                             submenuManager();
                             opcio = sc.nextInt();
@@ -78,14 +80,18 @@ public class Main {
                             break;
                         case 3:
                             consultarDadesEquips(equipsInicials);
+                            break;
                         case 4:
                             consultarDadesJugador(equipsInicials, jugadorsInicials);
+                            break;
                         case 5:
                             //falta
                             transferirJugador();
+                            break;
                         case 6:
                             //falta
                             desarDadesEquips();
+                            break;
                     }
                 }
         } while (sortir);
@@ -371,7 +377,6 @@ public class Main {
 
         do {
             System.out.println("Quin equip vols consultar?");
-            sc.nextLine();
             nom_equip = sc.nextLine();
             existeixEquip = false;
 
@@ -381,6 +386,7 @@ public class Main {
                     existeixEquip = true;
                 }
             }
+            System.out.println("\n");
 
             if (!existeixEquip) {
                 System.out.println("No s'ha trobat l'equip \"" + nom_equip + "\". Torna-ho a intentar.");

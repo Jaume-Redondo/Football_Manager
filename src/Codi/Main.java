@@ -3,6 +3,7 @@ package Codi;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.time.DateTimeException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -322,10 +323,11 @@ public class Main {
     private static void altaPersona() {
         Scanner sc = new Scanner(System.in);
         Random rand = new Random();
+        LocalDate data = null;
+        LocalDate data_naixement;
         boolean valid = false;
-        int dia = 0;
-        int mes = 0;
-        int any = 0;
+        int anyActual = LocalDate.now().getYear();
+        int anyMinim = anyActual - 16;
         String opcio = "";
 
         while (!opcio.equalsIgnoreCase("jugador") && !opcio.equalsIgnoreCase("entrenador")) {
@@ -339,15 +341,75 @@ public class Main {
         String nom = sc.nextLine();
         System.out.println("Cognom " + opcio);
         String cognom = sc.nextLine();
-        System.out.println("Dia de naixement " + opcio);
-        dia = sc.nextInt();
-        System.out.println("Mes de naixement " + opcio);
-        mes = sc.nextInt();
-        System.out.println("Any de naixement " + opcio);
-        any = sc.nextInt();
-        LocalDate data = LocalDate.of(any, mes, dia);
+
+        while (data == null) {
+            int dia = 0;
+            int mes = 0;
+            int any = 0;
+
+            while (!valid) {
+                System.out.println("Dia de naixement " + opcio);
+                String input = sc.nextLine();
+                try {
+                    dia = Integer.parseInt(input);
+                    if (dia >= 1 && dia <= 31) {
+                        valid = true;
+                    } else {
+                        System.out.println("El dia ha de ser entre 1 i 31");
+                    }
+                } catch (NumberFormatException e) {
+                    System.out.println("Escriu un número");
+                }
+            }
+            valid = false;
+
+            while (!valid) {
+                System.out.println("Mes de naixement " + opcio);
+                String input = sc.nextLine();
+                try {
+                    mes = Integer.parseInt(input);
+                    if (mes >= 1 && mes <= 12) {
+                        valid = true;
+                    } else {
+                        System.out.println("Escriu un número vàlid per al mes");
+                    }
+                } catch (NumberFormatException e) {
+                    System.out.println("Escriu un número");
+                }
+            }
+            valid = false;
+
+            while (!valid) {
+                System.out.println("Any de naixement " + opcio);
+                String input = sc.nextLine();
+                try {
+                    any = Integer.parseInt(input);
+                    if (any <= anyMinim && any >= 1900) {
+                        valid = true;
+                    } else if (any > anyMinim) {
+                        System.out.println("El jugador ha de tenir mínim 16 anys");
+                    } else {
+                        System.out.println("Escriu un any vàlid (1900 o més recent)");
+                    }
+                } catch (NumberFormatException e) {
+                    System.out.println("Escriu un número");
+                }
+            }
+
+            valid = false;
+
+            try {
+
+                data = LocalDate.of(any, mes, dia);
+            } catch (DateTimeException e) {
+                System.out.println("Data no vàlida. Has posat una combinació que no pot ser possible");
+            }
+
+        }
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-        LocalDate data_naixement = LocalDate.parse(data.format(formatter));
+        data_naixement = LocalDate.parse(data.format(formatter));
+
+
         System.out.println("Sou anual (numero sencer)");
         int sou_anual = sc.nextInt();
         int motivacio = 5;

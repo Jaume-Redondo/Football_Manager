@@ -182,22 +182,6 @@ public class Equip {
         setNom_president(nouPresident);
     }
 
-    /* public void destituirEntrenador() {
-        if (entrenador == null) return;
-        String mercat_entrenador = "E;" + entrenador.nom_persona + ";" + entrenador.data_naixement + ";" +
-                entrenador.motivacio + ";" + entrenador.sou_anual + ";" + entrenador.getTornejos_guanyats() + ";" +
-                entrenador.isSeleccionador_nacional();
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter("src/Informacio/mercat_fitxatges.csv", true))) {
-            bw.write(mercat_entrenador);
-            bw.newLine();
-        } catch (IOException ignored) {
-        }
-
-        setEntrenador(null);
-    }
-    */
-
-
     public void afegirJugador(Jugador jugador) {
         jugadors.add(jugador);
     }

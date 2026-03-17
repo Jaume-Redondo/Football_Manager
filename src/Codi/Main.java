@@ -212,6 +212,7 @@ public class Main {
             System.out.println("6- Disputar nova lliga");
             System.out.println("7- Realitzar sessió entrenament (del mercat fitxatges)");
             System.out.println("8- Desar dades equips");
+            System.out.println("9- Disputar partits ");
             System.out.println("0- Sortir");
             System.out.println("-------------------------------------------------------");
 
@@ -220,7 +221,8 @@ public class Main {
             System.out.println("3- Consultar dades equip");
             System.out.println("4- Consultar dades jugador/a equip");
             System.out.println("5- Transferir jugador/a");
-            System.out.println("6 - Desar dades equips");
+            System.out.println("6- Desar dades equips");
+            System.out.println("7- Disputar partits ");
             System.out.println("0- Sortir");
             System.out.println("-------------------------------------------------------");
 

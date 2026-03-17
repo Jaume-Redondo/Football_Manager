@@ -10,11 +10,17 @@ public class Equip {
     private String nom_equip;
     private int any_fundacio;
     private String ciutat;
-    private int motivacio;
     private String nom_estadi;
     private String nom_president;
+    private int qualitatEquip;
+    private int motivacioEquip;
+    private int punts;
+    private int golsFavor;
+    private int golsContra;
+
+
     private ArrayList<Jugador> jugadors;
-    private Entrenador entrenador;
+    private ArrayList<Entrenador> entrenador;
 
     public ArrayList<Jugador> getJugadors() {
         return jugadors;
@@ -24,9 +30,17 @@ public class Equip {
         this.jugadors = jugadors;
     }
 
+    public ArrayList<Entrenador> getEntrenador() {
+        return entrenador;
+    }
+
+    public void setEntrenador(ArrayList<Entrenador> entrenador) {
+        this.entrenador = entrenador;
+    }
+
     public Equip() {
         this.jugadors = new ArrayList<>();
-        this.entrenador = new Entrenador();
+        this.entrenador = new ArrayList<>();
     }
 
     public Equip(String nom_equip, int any_fundacio, String ciutat) {
@@ -50,10 +64,10 @@ public class Equip {
         this.any_fundacio = any_fundacio;
         this.ciutat = ciutat;
         this.nom_estadi = nom_estadi;
-        this.motivacio = motivacio;
+        this.motivacioEquip = motivacio;
         this.nom_president = nom_president;
         jugadors = new ArrayList<>();
-        entrenador = new Entrenador();
+        entrenador = new ArrayList<>();
     }
 
     public String getNom_equip() {
@@ -80,14 +94,6 @@ public class Equip {
         this.ciutat = ciutat;
     }
 
-    public int getMotivacio() {
-        return motivacio;
-    }
-
-    public void setMotivacio(int motivacio) {
-        this.motivacio = motivacio;
-    }
-
     public String getNom_estadi() {
         return nom_estadi;
     }
@@ -104,22 +110,69 @@ public class Equip {
         this.nom_president = nom_president;
     }
 
-    public Entrenador getEntrenador() {
-        return entrenador;
+
+    public int getQualitatEquip() {
+        return qualitatEquip;
     }
 
-    public void setEntrenador(Entrenador entrenador) {
-        this.entrenador = entrenador;
+    public void setQualitatEquip(int qualitatEquip) {
+        this.qualitatEquip = qualitatEquip;
     }
 
+    public int getMotivacioEquip() {
+        return motivacioEquip;
+    }
 
-    public double qualitatMitjana() {
+    public void setMotivacioEquip(int motivacioEquip) {
+        this.motivacioEquip = motivacioEquip;
+    }
+
+    public int getPunts() {
+        return punts;
+    }
+
+    public void setPunts(int punts) {
+        this.punts = punts;
+    }
+
+    public int getGolsFavor() {
+        return golsFavor;
+    }
+
+    public void setGolsFavor(int golsFavor) {
+        this.golsFavor = golsFavor;
+    }
+
+    public int getGolsContra() {
+        return golsContra;
+    }
+
+    public void setGolsContra(int golsContra) {
+        this.golsContra = golsContra;
+    }
+
+    public double qualitatEquip() {
         if (jugadors.isEmpty()) return 0;
         double mitjana = 0;
         for (Jugador jugador : jugadors) {
             mitjana += jugador.getQualitat();
         }
         return mitjana / jugadors.size();
+    }
+
+    public double motivacioEquip() {
+        if (jugadors.isEmpty()) return 0;
+        double mitjana = 0;
+        for (Jugador jugador : jugadors) {
+            mitjana += jugador.getMotivacio();
+        }
+        return mitjana / jugadors.size();
+    }
+
+    public void reiniciarGols() {
+        punts=0;
+        golsFavor=0;
+        golsContra=0;
     }
 
     public void modificarPresident() {
@@ -129,7 +182,7 @@ public class Equip {
         setNom_president(nouPresident);
     }
 
-    public void destituirEntrenador() {
+    /* public void destituirEntrenador() {
         if (entrenador == null) return;
         String mercat_entrenador = "E;" + entrenador.nom_persona + ";" + entrenador.data_naixement + ";" +
                 entrenador.motivacio + ";" + entrenador.sou_anual + ";" + entrenador.getTornejos_guanyats() + ";" +
@@ -142,6 +195,8 @@ public class Equip {
 
         setEntrenador(null);
     }
+    */
+
 
     public void afegirJugador(Jugador jugador) {
         jugadors.add(jugador);
@@ -232,7 +287,7 @@ public class Equip {
         sb.append("Nom equip: ").append(nom_equip).append("\n");
         sb.append("Any fundació: ").append(any_fundacio).append("\n");
         sb.append("Ciutat: ").append(ciutat).append("\n");
-        sb.append("Motivació: ").append(motivacio).append("\n");
+        sb.append("Motivació: ").append(motivacioEquip).append("\n");
         sb.append("Nom estadi: ").append(nom_estadi).append("\n");
         sb.append("Nom president: ").append(nom_president).append("\n");
         sb.append("Jugadors: ");

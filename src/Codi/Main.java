@@ -37,7 +37,7 @@ public class Main {
             if (login.equalsIgnoreCase("admin")) {
                 switch (opcio) {
                     case 1:
-                        clasificacioLligaActual();
+                        classificacioLligaActual(equipsInicials);
                         break;
                     case 2:
                         altaEquip(equipsInicials);
@@ -60,12 +60,15 @@ public class Main {
                         //falta
                         desarDadesEquips();
                         break;
+                    case 9:
+                        disputarLliga(equipsInicials);
+                        break;
                 }
             } else {
                 switch (opcio) {
                     case 1:
                         //falta
-                        clasificacioLligaActual();
+                        classificacioLligaActual(equipsInicials);
                         break;
                     case 2:
                         submenuManager();
@@ -101,6 +104,9 @@ public class Main {
                     case 6:
                         //falta
                         desarDadesEquips();
+                        break;
+                    case 7:
+                        disputarLliga(equipsInicials);
                         break;
                 }
             }
@@ -234,8 +240,24 @@ public class Main {
         System.out.println("Escull una opcio pel seu número ");
     }
 
-    private static void clasificacioLligaActual() {
-    }
+    private static void classificacioLligaActual(ArrayList<Equip> equips) {
+            // Ordenar por puntos descendentes, si empate por goles a favor - goles en contra
+            equips.sort((e1, e2) -> {
+                int cmp = Integer.compare(e2.getPunts(), e1.getPunts());
+                if (cmp != 0) return cmp;
+                int gd1 = e1.getGolsFavor() - e1.getGolsContra();
+                int gd2 = e2.getGolsFavor() - e2.getGolsContra();
+                return Integer.compare(gd2, gd1); // desempate por diferencia de goles
+            });
+
+            System.out.println("CLASSIFICACIÓ DE LA LLIGA:");
+            System.out.printf("%-20s %-6s %-6s %-6s %-6s\n", "Equip", "Punts", "GF", "GC", "GD");
+            for (Equip e : equips) {
+                int gd = e.getGolsFavor() - e.getGolsContra();
+                System.out.printf("%-20s %-6d %-6d %-6d %-6d\n", e.getNom_equip(), e.getPunts(),
+                        e.getGolsFavor(), e.getGolsContra(), gd);
+            }
+        }
 
     private static void altaEquip(ArrayList<Equip> equips) {
         Scanner sc = new Scanner(System.in);
@@ -392,7 +414,7 @@ public class Main {
                         System.out.println("Escriu un any vàlid (1900 o més recent)");
                     }
                 } catch (NumberFormatException e) {
-                    System.out.println("Escriu un número");
+                    System.err.println("Escriu un número");
                 }
             }
 
@@ -524,6 +546,15 @@ public class Main {
     }
 
     private static void fitxarPersona(ArrayList<Persona> personesMercat) {
+    }
+
+    public static void disputarLliga(ArrayList<Equip> equips) {
+        for (int i = 0; i < equips.size(); i++) {
+            for (int j = i + 1; j < equips.size(); j++) {
+                Partit partit = new Partit(equips.get(i), equips.get(j));
+                partit.disputar();
+            }
+        }
     }
 
 }

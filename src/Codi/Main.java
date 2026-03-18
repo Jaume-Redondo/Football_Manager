@@ -83,7 +83,6 @@ public class Main {
                                 donarBaixaEquip(equipsInicials);
                                 break;
                             case 2:
-                                //falta
                                 modificarPresident(equipsInicials);
                                 break;
                             case 3:
@@ -318,7 +317,7 @@ public class Main {
                 estadiX = false;
                 break;
             } else {
-                System.out.println("Opcio no vàlida, escriu S o N");
+                System.out.println("Opció no vàlida, escriu S o N");
             }
         } while (true);
 
@@ -556,6 +555,7 @@ public class Main {
     }
 
     private static void modificarPresident(ArrayList<Equip> equipsInicials) {
+
     }
 
     private static void destituirEntrenador() {

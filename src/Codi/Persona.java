@@ -8,16 +8,18 @@ public class Persona {
     protected LocalDate data_naixement;
     protected int motivacio;
     protected int sou_anual;
+    protected String nomEquip;
 
     public Persona() {
     }
 
-    public Persona(String nom_persona, String cognom, int motivacio, LocalDate data_naixement, int sou_anual) {
+    public Persona(String nom_persona, String cognom, int motivacio, LocalDate data_naixement, int sou_anual, String nomEquip) {
         this.nom_persona = nom_persona;
         this.cognom = cognom;
         this.motivacio = motivacio;
         this.data_naixement = data_naixement;
         this.sou_anual = sou_anual;
+        this.nomEquip = nomEquip;
     }
 
     public String getNom_persona() {
@@ -58,6 +60,14 @@ public class Persona {
 
     public void setSou_anual(int sou_anual) {
         this.sou_anual = sou_anual;
+    }
+
+    public String getNomEquip() {
+        return nomEquip;
+    }
+
+    public void setNomEquip(String nomEquip) {
+        this.nomEquip = nomEquip;
     }
 
     public void entrenar() {

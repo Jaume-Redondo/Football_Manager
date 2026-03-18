@@ -18,7 +18,7 @@ public class Main {
         ArrayList<Entrenador> entrenadorsInicials = Equip.carregarEntrenadors();
         ArrayList<Persona> personesMercat = Mercat.llegirMercat();
         Equip.afegirJugadorsEquips(jugadorsInicials, equipsInicials, Equip.obtenirFitxerJugadors());
-        Equip.afegirEntrenadorsEquips(entrenadorsInicials,equipsInicials, Equip.obtenirFitxerEntrenadors());
+        Equip.afegirEntrenadorsEquips(entrenadorsInicials, equipsInicials, Equip.obtenirFitxerEntrenadors());
 
         Scanner sc = new Scanner(System.in);
         String login = "";
@@ -28,6 +28,11 @@ public class Main {
         login = tipusLogin(login);
 
         System.out.println("Welcome to Politècnics Football Manager:");
+
+        System.out.println("Jugadors inicials: " + jugadorsInicials.size());
+        for (Jugador j : jugadorsInicials) {
+            System.out.println(j.getNom_persona());
+        }
 
         do {
             menu(login);
@@ -62,7 +67,7 @@ public class Main {
                         break;
                     case 8:
                         //falta
-                        desarDadesEquips();
+                        desarDadesEquips(equipsInicials, jugadorsInicials, entrenadorsInicials);
                         break;
                     case 9:
                         disputarLliga(equipsInicials);
@@ -106,7 +111,7 @@ public class Main {
                         break;
                     case 6:
                         //falta
-                        desarDadesEquips();
+                        desarDadesEquips(equipsInicials, jugadorsInicials, entrenadorsInicials);
                         break;
                     case 7:
                         disputarLliga(equipsInicials);
@@ -173,6 +178,7 @@ public class Main {
                         if (jugadorTransferir != null) {
                             e.getJugadors().remove(jugadorTransferir);
                             equipDesti.getJugadors().add(jugadorTransferir);
+                            jugadorTransferir.setNomEquip((equipDesti.getNom_equip()));
                         }
 
                         if (!existeixJugador) {
@@ -247,23 +253,23 @@ public class Main {
     }
 
     private static void classificacioLligaActual(ArrayList<Equip> equips) {
-            // Ordenar por puntos descendentes, si empate por goles a favor - goles en contra
-            equips.sort((e1, e2) -> {
-                int cmp = Integer.compare(e2.getPunts(), e1.getPunts());
-                if (cmp != 0) return cmp;
-                int gd1 = e1.getGolsFavor() - e1.getGolsContra();
-                int gd2 = e2.getGolsFavor() - e2.getGolsContra();
-                return Integer.compare(gd2, gd1); // desempate por diferencia de goles
-            });
+        // Ordenar por puntos descendentes, si empate por goles a favor - goles en contra
+        equips.sort((e1, e2) -> {
+            int cmp = Integer.compare(e2.getPunts(), e1.getPunts());
+            if (cmp != 0) return cmp;
+            int gd1 = e1.getGolsFavor() - e1.getGolsContra();
+            int gd2 = e2.getGolsFavor() - e2.getGolsContra();
+            return Integer.compare(gd2, gd1); // desempate por diferencia de goles
+        });
 
-            System.out.println("CLASSIFICACIÓ DE LA LLIGA:");
-            System.out.printf("%-20s %-6s %-6s %-6s %-6s\n", "Equip", "Punts", "GF", "GC", "GD");
-            for (Equip e : equips) {
-                int gd = e.getGolsFavor() - e.getGolsContra();
-                System.out.printf("%-20s %-6d %-6d %-6d %-6d\n", e.getNom_equip(), e.getPunts(),
-                        e.getGolsFavor(), e.getGolsContra(), gd);
-            }
+        System.out.println("CLASSIFICACIÓ DE LA LLIGA:");
+        System.out.printf("%-20s %-6s %-6s %-6s %-6s\n", "Equip", "Punts", "GF", "GC", "GD");
+        for (Equip e : equips) {
+            int gd = e.getGolsFavor() - e.getGolsContra();
+            System.out.printf("%-20s %-6d %-6d %-6d %-6d\n", e.getNom_equip(), e.getPunts(),
+                    e.getGolsFavor(), e.getGolsContra(), gd);
         }
+    }
 
     private static void altaEquip(ArrayList<Equip> equips) {
         Scanner sc = new Scanner(System.in);
@@ -357,6 +363,7 @@ public class Main {
         int anyActual = LocalDate.now().getYear();
         int anyMinim = anyActual - 16;
         String opcio = "";
+        String nomEquip = "";
 
         while (!opcio.equalsIgnoreCase("jugador") && !opcio.equalsIgnoreCase("entrenador")) {
 
@@ -450,7 +457,7 @@ public class Main {
             String posicio = sc.nextLine();
             int qualitat = rand.nextInt(71) + 30;
 
-            Jugador jugador = new Jugador(nom, cognom, motivacio, data_naixement, sou_anual, dorsal, posicio, qualitat);
+            Jugador jugador = new Jugador(nom, cognom, motivacio, data_naixement, sou_anual, dorsal, posicio, qualitat,nomEquip);
 
             String mercat_jugador = "J" + ";" + nom + ";" + cognom + ";" + data_naixement + ";" + motivacio + ";" + sou_anual + ";" + dorsal + ";" + posicio + ";" + qualitat;
 
@@ -475,7 +482,7 @@ public class Main {
                 }
             }
 
-            Entrenador entrenador = new Entrenador(nom, cognom, motivacio, data_naixement, sou_anual, tornejos_guanyats, seleccionador_nacional);
+            Entrenador entrenador = new Entrenador(nom, cognom, motivacio, data_naixement, sou_anual, tornejos_guanyats, seleccionador_nacional, nomEquip);
 
             String mercat_entrenador = "E" + ";" + nom + ";" + cognom + ";" + data_naixement + ";" + sou_anual + ";" + tornejos_guanyats + ";" + seleccionador_nacional;
 
@@ -547,8 +554,50 @@ public class Main {
         }
     }
 
-    private static void desarDadesEquips() {
+    private static void desarDadesEquips(ArrayList<Equip> equipsInicials, ArrayList<Jugador> jugadorsInicials, ArrayList<Entrenador> entrenadorsInicials) {
+
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter("src/Informacio/jugadors.csv"))) {
+            for (Jugador j : jugadorsInicials) {
+                String lineaJugador = j.getNom_persona() + ";" + j.getCognom() + ";" + j.getMotivacio() + ";" +
+                        j.getData_naixement().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) + ";" +
+                        j.getSou_anual() + ";" + j.getDorsal() + ";" + j.getPosicio() + ";" + j.getQualitat() + ";" + j.getNomEquip();
+                bw.write(lineaJugador);
+                bw.newLine();
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter("src/Informacio/entrenadors.csv"))) {
+            for (Entrenador ent : entrenadorsInicials) {
+                String lineaEntrenador = ent.getNom_persona() + ";" + ent.getCognom() + ";" + ent.getMotivacio() + ";" +
+                        ent.getData_naixement().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) + ";" +
+                        ent.getSou_anual() + ";" + ent.getTornejos_guanyats() + ";" +
+                        ent.isSeleccionador_nacional() + ";" + ent.getNomEquip();
+                bw.write(lineaEntrenador);
+                bw.newLine();
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter("src/Informacio/equi.csv"))) {
+            for (Equip equ : equipsInicials) {
+                String lineaEquip = equ.getNom_equip() + ";" + equ.getAny_fundacio() + ";" + equ.getCiutat() + ";" +
+                        equ.getNom_estadi() + ";" + equ.getMotivacioEquip() + ";" + equ.getNom_president() + ";" +
+                        equ.getNom_president();
+                bw.write(lineaEquip);
+                bw.newLine();
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+
+
+        System.out.println("Dades desades correctament!");
     }
+
 
     private static void donarBaixaEquip(ArrayList<Equip> equipsInicials) {
 

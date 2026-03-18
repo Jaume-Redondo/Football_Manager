@@ -10,6 +10,7 @@ import java.time.format.DateTimeFormatter;
 public class Mercat {
 
     public static ArrayList<Persona> llegirMercat() {
+        String nomEquip = "";
 
         ArrayList<Persona> mercat = new ArrayList<>();
 
@@ -38,7 +39,7 @@ public class Mercat {
                     String posicio = dades[7];
                     int qualitat = Integer.parseInt(dades[8]);
 
-                    Jugador jugador = new Jugador(nom, cognom, motivacio, data_naixement, sou_anual, dorsal, posicio, qualitat);
+                    Jugador jugador = new Jugador(nom, cognom, motivacio, data_naixement, sou_anual, dorsal, posicio, qualitat,nomEquip);
 
                     mercat.add(jugador);
                 }
@@ -47,7 +48,7 @@ public class Mercat {
                     int tornejos_guanyats = Integer.parseInt(dades[6]);
                     boolean seleccionador_nacional = Boolean.parseBoolean(dades[7]);
 
-                    Entrenador entrenador = new Entrenador(nom, cognom, motivacio, data_naixement, sou_anual, tornejos_guanyats, seleccionador_nacional);
+                    Entrenador entrenador = new Entrenador(nom, cognom, motivacio, data_naixement, sou_anual, tornejos_guanyats, seleccionador_nacional,nomEquip);
 
                     mercat.add(entrenador);
                 }

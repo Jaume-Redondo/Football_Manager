@@ -13,8 +13,8 @@ public class Jugador extends Persona {
     public Jugador() {
     }
 
-    public Jugador(String nom_persona, String cognom, int motivacio, LocalDate data_naixement, int sou_anual, int dorsal, String posicio, int qualitat) {
-        super(nom_persona, cognom, motivacio, data_naixement, sou_anual);
+    public Jugador(String nom_persona, String cognom, int motivacio, LocalDate data_naixement, int sou_anual, int dorsal, String posicio, int qualitat,String nomEquip) {
+        super(nom_persona, cognom, motivacio, data_naixement, sou_anual,nomEquip);
         this.dorsal = dorsal;
         this.posicio = posicio;
         this.qualitat = qualitat;
@@ -44,6 +44,7 @@ public class Jugador extends Persona {
     public void setQualitat(int qualitat) {
         this.qualitat = qualitat;
     }
+
 
     @Override
     public String toString() {

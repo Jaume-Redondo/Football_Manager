@@ -237,7 +237,7 @@ public class Equip {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
             LocalDate dataNaixement = LocalDate.parse(dades[3], formatter);
             Jugador j = new Jugador(dades[0], dades[1], Integer.parseInt(dades[2]), dataNaixement,
-                    Integer.parseInt(dades[4]), Integer.parseInt(dades[5]), dades[6], Integer.parseInt(dades[7]));
+                    Integer.parseInt(dades[4]), Integer.parseInt(dades[5]), dades[6], Integer.parseInt(dades[7]),dades[8]);
             jugadors.add(j);
         }
         br.close();
@@ -254,7 +254,7 @@ public class Equip {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
             LocalDate dataNaixement = LocalDate.parse(dades[3], formatter);
             Entrenador e = new Entrenador(dades[0], dades[1], Integer.parseInt(dades[2]), dataNaixement,
-                    Integer.parseInt(dades[4]), Integer.parseInt(dades[5]),Boolean.parseBoolean(dades[6]));
+                    Integer.parseInt(dades[4]), Integer.parseInt(dades[5]),Boolean.parseBoolean(dades[6]),dades[7]);
             entrenadors.add(e);
         }
         br.close();
@@ -262,6 +262,12 @@ public class Equip {
     }
 
     public static void afegirJugadorsEquips(ArrayList<Jugador> jugadors, ArrayList<Equip> equips, String fitxerJugadors) throws IOException {
+        jugadors.clear();
+
+        for (Equip e : equips) {
+            e.getJugadors().clear();
+        }
+
         BufferedReader br = new BufferedReader(new FileReader(fitxerJugadors));
         String linea;
 
@@ -279,7 +285,7 @@ public class Equip {
             String posicio = dades[6];
             int qualitat = Integer.parseInt(dades[7]);
 
-            Jugador jugador = new Jugador(nom, cognom, motivacio, dataNaixement, sou_anual, dorsal, posicio, qualitat);
+            Jugador jugador = new Jugador(nom, cognom, motivacio, dataNaixement, sou_anual, dorsal, posicio, qualitat, nomEquip);
 
             boolean agregat = false;
             for (Equip e : equips) {
@@ -298,6 +304,12 @@ public class Equip {
     }
 
     public static void afegirEntrenadorsEquips(ArrayList<Entrenador> entrenadors, ArrayList<Equip> equips, String fitxerEntrenadors) throws IOException {
+        entrenadors.clear();
+
+        for (Equip e : equips) {
+            e.getJugadors().clear();
+        }
+
         BufferedReader br = new BufferedReader(new FileReader(fitxerEntrenadors));
         String linea;
 
@@ -314,7 +326,7 @@ public class Equip {
             int tornejos_guanyats = Integer.parseInt(dades[5]);
             boolean seleccionador_nacional= Boolean.parseBoolean(dades[6]);
 
-            Entrenador entrenador = new Entrenador(nom, cognom, motivacio, dataNaixement, sou_anual, tornejos_guanyats, seleccionador_nacional);
+            Entrenador entrenador = new Entrenador(nom, cognom, motivacio, dataNaixement, sou_anual, tornejos_guanyats, seleccionador_nacional, nomEquip);
 
             boolean agregat = false;
             for (Equip e : equips) {

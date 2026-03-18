@@ -43,6 +43,11 @@ public class Entrenador extends Persona {
                 ", Es selecionador nacional? = " + seleccionador_nacional;
     }
 
+    @Override
+    public void entrenar() {
+        incrementarSou();
+    }
+
     public void incrementarSou() {
         this.sou_anual = (int) (sou_anual + (sou_anual * (0.5 / 100)));
         System.out.println("Sou anual de " + this.nom_persona + " es de " + sou_anual);

@@ -58,6 +58,11 @@ public class Jugador extends Persona {
                 "  Qualitat: " + qualitat;
     }
 
+    @Override
+    public void entrenar() {
+        canviarDePosicio();
+    }
+
     public void canviarDePosicio() {
         Random rand = new Random();
         int numero = rand.nextInt(100);
@@ -90,7 +95,7 @@ public class Jugador extends Persona {
 
             this.setQualitat(this.getQualitat() + 1);
 
-            System.out.println("Canvi de posició! Ara juga de " + this.getPosicio() + " i la seva qualitat augmenta a " + this.getQualitat());
+            System.out.println("Canvi de posició! Ara " +this.getNom_persona()+" "+this.getCognom()+ " juga de " + this.getPosicio() + " i la seva qualitat augmenta a " + this.getQualitat());
         }
     }
 

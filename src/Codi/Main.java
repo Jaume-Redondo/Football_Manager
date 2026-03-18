@@ -15,8 +15,11 @@ public class Main {
 
         ArrayList<Equip> equipsInicials = Equip.carregarEquips();
         ArrayList<Jugador> jugadorsInicials = Equip.carregarJugadors();
+        ArrayList<Entrenador> entrenadorsInicials = Equip.carregarEntrenadors();
         ArrayList<Persona> personesMercat = Mercat.llegirMercat();
         Equip.afegirJugadorsEquips(jugadorsInicials, equipsInicials, Equip.obtenirFitxerJugadors());
+        Equip.afegirEntrenadorsEquips(entrenadorsInicials,equipsInicials, Equip.obtenirFitxerEntrenadors());
+
         Scanner sc = new Scanner(System.in);
         String login = "";
         boolean sortir = true;
@@ -52,9 +55,10 @@ public class Main {
                         consultarDadesJugador(equipsInicials, jugadorsInicials);
                         break;
                     case 6:
+                        disputarNovaLliga();
                         break;
                     case 7:
-                        Persona.entrenar();
+                        entrenarMercat(personesMercat);
                         break;
                     case 8:
                         //falta
@@ -112,6 +116,7 @@ public class Main {
             }
         } while (sortir);
     }
+
 
     private static void transferirJugador(ArrayList<Equip> equipsInicials, ArrayList<Jugador> jugadorsInicials) {
         Scanner sc = new Scanner(System.in);
@@ -465,7 +470,7 @@ public class Main {
                 if (sc.nextLine().equalsIgnoreCase("S")) {
                     seleccionador_nacional = true;
                 } else if (sc.nextLine().equalsIgnoreCase("N")) {
-                    seleccionador_nacional = true;
+                    seleccionador_nacional = false;
                 } else {
                     System.out.println("Aquesta no es una opció valida");
                 }
@@ -532,6 +537,15 @@ public class Main {
             }
 
         } while (!existeixEquip);
+    }
+
+    private static void disputarNovaLliga() {
+    }
+
+    private static void entrenarMercat(ArrayList<Persona> personesMercat) {
+        for (Persona p : personesMercat) {
+            p.entrenar();
+        }
     }
 
     private static void desarDadesEquips() {

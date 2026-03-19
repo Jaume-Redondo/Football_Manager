@@ -1,11 +1,14 @@
-package Codi;
+package Codi.Operacions;
+
+import Codi.Entitats.Entrenador;
+import Codi.Entitats.Jugador;
+import Codi.Entitats.Persona;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 
 public class Mercat {
 

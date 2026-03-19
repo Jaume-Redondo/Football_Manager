@@ -1,4 +1,11 @@
-package Codi;
+package Codi.Interficie;
+
+import Codi.Entitats.Entrenador;
+import Codi.Entitats.Equip;
+import Codi.Entitats.Jugador;
+import Codi.Entitats.Persona;
+import Codi.Operacions.Mercat;
+import Codi.Operacions.Partit;
 
 import java.io.BufferedWriter;
 import java.io.FileWriter;
@@ -51,7 +58,7 @@ public class Main {
                         altaEquip(equipsInicials);
                         break;
                     case 3:
-                        altaPersona();
+                        altaPersona(personesMercat);
                         break;
                     case 4:
                         consultarDadesEquips(equipsInicials);
@@ -353,7 +360,8 @@ public class Main {
         System.out.println("Equip creat correctament! \n");
     }
 
-    private static void altaPersona() {
+    private static void altaPersona(ArrayList<Persona> personesMercat) {
+
         Scanner sc = new Scanner(System.in);
         Random rand = new Random();
         LocalDate data = null;
@@ -440,9 +448,9 @@ public class Main {
             }
 
         }
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-        data_naixement = LocalDate.parse(data.format(formatter));
+        data_naixement = data;
 
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
         System.out.println("Sou anual (numero sencer)");
         int sou_anual = sc.nextInt();
@@ -456,9 +464,11 @@ public class Main {
             String posicio = sc.nextLine();
             int qualitat = rand.nextInt(71) + 30;
 
-            Jugador jugador = new Jugador(nom, cognom, motivacio, data_naixement, sou_anual, dorsal, posicio, qualitat,nomEquip);
+            Jugador j = new Jugador(nom, cognom, motivacio, data_naixement, sou_anual, dorsal, posicio, qualitat, nomEquip);
 
-            String mercat_jugador = "J" + ";" + nom + ";" + cognom + ";" + data_naixement + ";" + motivacio + ";" + sou_anual + ";" + dorsal + ";" + posicio + ";" + qualitat;
+            personesMercat.add(j);
+
+            String mercat_jugador = "J" + ";" + nom + ";" + cognom + ";" + data_naixement.format(formatter) + ";" + motivacio + ";" + sou_anual + ";" + dorsal + ";" + posicio + ";" + qualitat;
 
             try (BufferedWriter bw = new BufferedWriter(new FileWriter("src/Informacio/mercat_fitxatges.csv", true))) {
                 bw.newLine();
@@ -481,9 +491,11 @@ public class Main {
                 }
             }
 
-            Entrenador entrenador = new Entrenador(nom, cognom, motivacio, data_naixement, sou_anual, tornejos_guanyats, seleccionador_nacional, nomEquip);
+            Entrenador e = new Entrenador(nom, cognom, motivacio, data_naixement, sou_anual, tornejos_guanyats, seleccionador_nacional, nomEquip);
 
-            String mercat_entrenador = "E" + ";" + nom + ";" + cognom + ";" + data_naixement + ";" + sou_anual + ";" + tornejos_guanyats + ";" + seleccionador_nacional;
+            personesMercat.add(e);
+
+            String mercat_entrenador = "E" + ";" + nom + ";" + cognom + ";" + data_naixement.format(formatter) + ";" + sou_anual + ";" + tornejos_guanyats + ";" + seleccionador_nacional;
 
             try (BufferedWriter bw = new BufferedWriter(new FileWriter("src/Informacio/mercat_fitxatges.csv", true))) {
                 bw.newLine();
@@ -583,8 +595,7 @@ public class Main {
         try (BufferedWriter bw = new BufferedWriter(new FileWriter("src/Informacio/equips.csv"))) {
             for (Equip equ : equipsInicials) {
                 String lineaEquip = equ.getNom_equip() + ";" + equ.getAny_fundacio() + ";" + equ.getCiutat() + ";" +
-                        equ.getNom_estadi() + ";" + equ.getMotivacioEquip() + ";" + equ.getNom_president() + ";" +
-                        equ.getNom_president();
+                        equ.getNom_estadi() + ";" + equ.getMotivacioEquip() + ";" + equ.getNom_president();
                 bw.write(lineaEquip);
                 bw.newLine();
             }

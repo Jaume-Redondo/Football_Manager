@@ -1,4 +1,4 @@
-package Codi;
+package Codi.Entitats;
 
 import java.io.*;
 import java.time.LocalDate;

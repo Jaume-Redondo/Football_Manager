@@ -1,4 +1,6 @@
-package Codi;
+package Codi.Operacions;
+
+import Codi.Entitats.Equip;
 
 import java.util.Random;
 

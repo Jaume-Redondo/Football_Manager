@@ -1,8 +1,7 @@
-package Codi;
+package Codi.Entitats;
 
 import java.util.ArrayList;
 import java.util.Random;
-import java.util.Scanner;
 import java.time.LocalDate;
 
 public class Jugador extends Persona {

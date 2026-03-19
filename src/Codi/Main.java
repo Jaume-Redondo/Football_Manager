@@ -66,7 +66,6 @@ public class Main {
                         entrenarMercat(personesMercat);
                         break;
                     case 8:
-                        //falta
                         desarDadesEquips(equipsInicials, jugadorsInicials, entrenadorsInicials);
                         break;
                     case 9:
@@ -85,7 +84,7 @@ public class Main {
                         switch (opcio) {
                             case 1:
                                 //falta
-                                donarBaixaEquip(equipsInicials);
+                                donarBaixaEquip(equipsInicials,personesMercat);
                                 break;
                             case 2:
                                 modificarPresident(equipsInicials);
@@ -556,7 +555,7 @@ public class Main {
 
     private static void desarDadesEquips(ArrayList<Equip> equipsInicials, ArrayList<Jugador> jugadorsInicials, ArrayList<Entrenador> entrenadorsInicials) {
 
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter("src/Informacio/jugadors.csv"))) {
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter("src/Informacio/jugadors_equips.csv"))) {
             for (Jugador j : jugadorsInicials) {
                 String lineaJugador = j.getNom_persona() + ";" + j.getCognom() + ";" + j.getMotivacio() + ";" +
                         j.getData_naixement().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) + ";" +
@@ -568,7 +567,7 @@ public class Main {
             e.printStackTrace();
         }
 
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter("src/Informacio/entrenadors.csv"))) {
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter("src/Informacio/entrenadors_equips.csv"))) {
             for (Entrenador ent : entrenadorsInicials) {
                 String lineaEntrenador = ent.getNom_persona() + ";" + ent.getCognom() + ";" + ent.getMotivacio() + ";" +
                         ent.getData_naixement().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) + ";" +
@@ -581,7 +580,7 @@ public class Main {
             e.printStackTrace();
         }
 
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter("src/Informacio/equi.csv"))) {
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter("src/Informacio/equips.csv"))) {
             for (Equip equ : equipsInicials) {
                 String lineaEquip = equ.getNom_equip() + ";" + equ.getAny_fundacio() + ";" + equ.getCiutat() + ";" +
                         equ.getNom_estadi() + ";" + equ.getMotivacioEquip() + ";" + equ.getNom_president() + ";" +
@@ -593,15 +592,89 @@ public class Main {
             e.printStackTrace();
         }
 
-
-
         System.out.println("Dades desades correctament!");
     }
 
+    // ESTO ES UNA MIERDA, ARREGLALO LUEGO
+    private static void donarBaixaEquip(ArrayList<Equip> equipsInicials,ArrayList<Persona> personesMercat) {
+            Scanner sc = new Scanner(System.in);
+            System.out.println("Introdueix el nom de l'equip a donar de baixa:");
+            String nomEquip = sc.nextLine();
 
-    private static void donarBaixaEquip(ArrayList<Equip> equipsInicials) {
+            Equip equipAEliminar = null;
 
-    }
+            for (Equip e : equipsInicials) {
+                if (e.getNom_equip().equalsIgnoreCase(nomEquip)) {
+                    System.out.println("Segur que vols eliminar " + nomEquip + "? (S/N)");
+                    String resposta = sc.nextLine();
+                    if (resposta.equalsIgnoreCase("S")) {
+                        equipAEliminar = e;
+                    } else {
+                        System.out.println("Operació cancel·lada.");
+                    }
+                    break;
+                }
+            }
+
+            if (equipAEliminar != null) {
+
+                for (Jugador j : equipAEliminar.getJugadors()) {
+                    j.setNomEquip("Mercat");
+                    personesMercat.add(j);
+
+                    String linea = "J;" + j.getNom_persona() + ";" + j.getCognom() + ";" +
+                            j.getData_naixement() + ";" + j.getMotivacio() + ";" +
+                            j.getSou_anual() + ";" + j.getDorsal() + ";" +
+                            j.getPosicio() + ";" + j.getQualitat();
+
+                    try (BufferedWriter bw = new BufferedWriter(new FileWriter("src/Informacio/mercat_fitxatges.csv", true))) {
+                        bw.newLine();
+                        bw.write(linea);
+                    } catch (IOException ex) {
+                        System.out.println("Error escribiendo jugador en mercat.csv: " + ex.getMessage());
+                    }
+                    System.out.println("Jugador " + j.getNom_persona() + " afegit al mercat CSV.");
+                }
+
+                Entrenador en = equipAEliminar.getEntrenador();
+                if (en != null) {
+                    String linea = "E;" + en.getNom_persona() + ";" + en.getCognom() + ";" +
+                            en.getData_naixement() + ";" + en.getSou_anual() + ";" +
+                            en.getTornejos_guanyats() + ";" + en.isSeleccionador_nacional();
+                    try (BufferedWriter bw = new BufferedWriter(new FileWriter("src/Informacio/mercat_fitxatges.csv", true))) {
+                        bw.newLine();
+                        bw.write(linea);
+          }catch (IOException ex) {
+                            System.out.println("Error escribiendo entrenador en mercat.csv: " + ex.getMessage());
+                        }
+                    System.out.println("Entrenador " + en.getNom_persona() + " afegit al mercat CSV.");
+                }
+
+
+                equipAEliminar.getJugadors().clear();
+                equipAEliminar.setEntrenador(null);
+
+                equipsInicials.remove(equipAEliminar);
+                System.out.println("Equip " + nomEquip + " eliminat correctament.");
+
+                try (BufferedWriter bw = new BufferedWriter(new FileWriter("src/Informacio/equips.csv"))) {
+                    for (Equip e : equipsInicials) {
+                        String linea = e.getNom_equip() + ";" +
+                                e.getAny_fundacio() + ";" +
+                                e.getCiutat() + ";" +
+                                (e.getNom_estadi() != null ? e.getNom_estadi() : "") + ";" +
+                                e.getMotivacioEquip() + ";" +
+                                (e.getNom_president() != null ? e.getNom_president() : "");
+                        bw.write(linea);
+                        bw.newLine();
+                    }
+                } catch (IOException ex) {
+                    System.out.println("Error actualizando equips.csv: " + ex.getMessage());
+                }
+            } else {
+                System.out.println("No s'ha trobat l'equip o operació cancel·lada.");
+            }
+        }
 
     private static void modificarPresident(ArrayList<Equip> equipsInicials) {
 

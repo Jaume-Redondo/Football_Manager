@@ -177,25 +177,67 @@ public class Equip {
 
     public void modificarPresident() {
         Scanner sc = new Scanner(System.in);
-        System.out.println("Com es diu el nou president?");
-        String nouPresident = sc.nextLine();
-        setNom_president(nouPresident);
-    }
+        System.out.println("Com es diu el nou president/a de l'equip?");
+        String nouPresident = sc.nextLine().trim();
 
-    /* public void destituirEntrenador() {
-        if (entrenador == null) return;
-        String mercat_entrenador = "E;" + entrenador.nom_persona + ";" + entrenador.data_naixement + ";" +
-                entrenador.motivacio + ";" + entrenador.sou_anual + ";" + entrenador.getTornejos_guanyats() + ";" +
-                entrenador.isSeleccionador_nacional();
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter("src/Informacio/mercat_fitxatges.csv", true))) {
-            bw.write(mercat_entrenador);
-            bw.newLine();
-        } catch (IOException ignored) {
+        if (nouPresident.isEmpty()) {
+            System.out.println("No s'ha introduït cap nom. Operació cancel·lada.");
+            return;
         }
 
-        setEntrenador(null);
+        if (this.nom_president == null || this.nom_president.isEmpty()) {
+
+            this.nom_president = nouPresident;
+            System.out.println("S'ha assignat " + nouPresident + " com a president/a de l'equip.");
+        } else if (this.nom_president.equalsIgnoreCase(nouPresident)) {
+
+            System.out.println("Atenció: El president/a introduït ja era el mateix: " + this.nom_president);
+        } else {
+
+            System.out.println("El president/a anterior era: " + this.nom_president);
+            this.nom_president = nouPresident;
+            System.out.println("S'ha actualitzat el president/a a: " + this.nom_president);
+        }
     }
-    */
+
+    public static void destituirEntrenador(ArrayList<Equip> equipsInicials, ArrayList<Entrenador> entrenadorsInicials, ArrayList<Persona> personesMercat) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Introdueix el nom de l'equip del qual vols destituir l'entrenador/a:");
+        String nomEquip = sc.nextLine();
+
+        Equip equip = Equip.buscarEquip(equipsInicials, nomEquip);
+        if (equip == null) {
+            System.out.println("No s'ha trobat l'equip \"" + nomEquip + "\".");
+            return;
+        }
+
+        Entrenador entrenador = equip.getEntrenador();
+        if (entrenador == null) {
+            System.out.println("Aquest equip no té entrenador/a assignat/a.");
+            return;
+        }
+
+        System.out.println("Segur que vols destituir l'entrenador/a " + entrenador.getNom_persona() + "? (S/N)");
+        String resposta = sc.nextLine();
+        if (!resposta.equalsIgnoreCase("S")) {
+            System.out.println("Operació cancel·lada.");
+            return;
+        }
+
+        equip.setEntrenador(null);
+
+        entrenadorsInicials.remove(entrenador);
+
+        // Marcar que ja no té equip
+        entrenador.setNomEquip("");
+
+        if (!personesMercat.contains(entrenador)) {
+            personesMercat.add(entrenador);
+        }
+
+        System.out.println("Entrenador/a " + entrenador.getNom_persona() + " destituït/da correctament i afegit/da al mercat de fitxatges.");
+    }
 
     public void afegirJugador(Jugador jugador) {
         jugadors.add(jugador);
@@ -307,7 +349,7 @@ public class Equip {
         entrenadors.clear();
 
         for (Equip e : equips) {
-            e.getJugadors().clear();
+            e.setEntrenador(null);
         }
 
         BufferedReader br = new BufferedReader(new FileReader(fitxerEntrenadors));
@@ -389,7 +431,7 @@ public class Equip {
         Equip equipBuscat = null;
 
         do {
-            System.out.println("De quin equip és el jugador?");
+            System.out.println("Escriu el nom de l'equip");
             String nom_equip = sc.nextLine();
             equipBuscat = buscarEquip(equips, nom_equip);
             if (equipBuscat == null) {
@@ -399,4 +441,6 @@ public class Equip {
 
         return equipBuscat;
     }
+
+
 }

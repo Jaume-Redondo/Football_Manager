@@ -7,6 +7,7 @@ import Codi.Entitats.Persona;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.time.LocalDate;
 
@@ -27,14 +28,13 @@ public class Mercat {
 
                 String nom = dades[1];
                 String cognom = dades[2];
+
+
                 int motivacio = Integer.parseInt(dades[4]);
                 int sou_anual = Integer.parseInt(dades[5]);
 
-                String[] data_pro = dades[3].split("/");
-                int dia = Integer.parseInt(data_pro[0]);
-                int mes = Integer.parseInt(data_pro[1]);
-                int any = Integer.parseInt(data_pro[2]);
-                LocalDate data_naixement = LocalDate.of(any, mes, dia);
+                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+                LocalDate data_naixement = LocalDate.parse(dades[3], formatter);
 
                 if (dades[0].equals("J")) {
 

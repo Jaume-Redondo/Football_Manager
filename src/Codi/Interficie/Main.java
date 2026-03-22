@@ -6,6 +6,7 @@ import Codi.Entitats.Jugador;
 import Codi.Entitats.Persona;
 import Codi.Operacions.Mercat;
 import Codi.Operacions.Partit;
+import Codi.Entitats.Lliga;
 
 import java.io.BufferedWriter;
 import java.io.FileWriter;
@@ -16,6 +17,8 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
+
+import static Codi.Entitats.Equip.destituirEntrenador;
 
 public class Main {
     public static void main(String[] args) throws IOException {
@@ -35,11 +38,6 @@ public class Main {
         login = tipusLogin(login);
 
         System.out.println("Welcome to Politècnics Football Manager:");
-
-        System.out.println("Jugadors inicials: " + jugadorsInicials.size());
-        for (Jugador j : jugadorsInicials) {
-            System.out.println(j.getNom_persona());
-        }
 
         do {
             menu(login);
@@ -64,16 +62,16 @@ public class Main {
                         consultarDadesEquips(equipsInicials);
                         break;
                     case 5:
-                        consultarDadesJugador(equipsInicials, jugadorsInicials);
+                        consultarDadesJugador(equipsInicials,jugadorsInicials);
                         break;
                     case 6:
-                        disputarNovaLliga();
+                        disputarNovaLliga(equipsInicials);
                         break;
                     case 7:
                         entrenarMercat(personesMercat);
                         break;
                     case 8:
-                        desarDadesEquips(equipsInicials, jugadorsInicials, entrenadorsInicials);
+                        desarDadesEquips(equipsInicials, jugadorsInicials, entrenadorsInicials,personesMercat);
                         break;
                     case 9:
                         disputarLliga(equipsInicials);
@@ -82,7 +80,6 @@ public class Main {
             } else {
                 switch (opcio) {
                     case 1:
-                        //falta
                         classificacioLligaActual(equipsInicials);
                         break;
                     case 2:
@@ -90,19 +87,17 @@ public class Main {
                         opcio = sc.nextInt();
                         switch (opcio) {
                             case 1:
-                                //falta
-                                donarBaixaEquip(equipsInicials,personesMercat);
+                                donarBaixaEquip(equipsInicials,jugadorsInicials,entrenadorsInicials,personesMercat);
                                 break;
                             case 2:
                                 modificarPresident(equipsInicials);
                                 break;
                             case 3:
-                                //falta
-                                destituirEntrenador();
+                                destituirEntrenador(equipsInicials, entrenadorsInicials, personesMercat);
                                 break;
                             case 4:
                                 //falta
-                                fitxarPersona(personesMercat);
+                                fitxarPersona(equipsInicials,jugadorsInicials,entrenadorsInicials,personesMercat);
                                 break;
                         }
                         break;
@@ -116,8 +111,7 @@ public class Main {
                         transferirJugador(equipsInicials, jugadorsInicials);
                         break;
                     case 6:
-                        //falta
-                        desarDadesEquips(equipsInicials, jugadorsInicials, entrenadorsInicials);
+                        desarDadesEquips(equipsInicials, jugadorsInicials, entrenadorsInicials,personesMercat);
                         break;
                     case 7:
                         disputarLliga(equipsInicials);
@@ -369,7 +363,9 @@ public class Main {
         boolean valid = false;
         int anyActual = LocalDate.now().getYear();
         int anyMinim = anyActual - 16;
+        String posicio= "";
         String opcio = "";
+        boolean seleccionador_nacional;
         String nomEquip = "";
 
         while (!opcio.equalsIgnoreCase("jugador") && !opcio.equalsIgnoreCase("entrenador")) {
@@ -460,8 +456,17 @@ public class Main {
             System.out.println("Dorsal jugador ");
             int dorsal = sc.nextInt();
             sc.nextLine();
-            System.out.println("Posició jugador (POR, DEF, MIG, DAV) ");
-            String posicio = sc.nextLine();
+
+            while (!posicio.equalsIgnoreCase("POR") &&
+                   !posicio.equalsIgnoreCase("DEF") &&
+                   !posicio.equalsIgnoreCase("MIG") &&
+                   !posicio.equalsIgnoreCase("DAV")) {
+
+                System.out.println("Posició jugador (POR, DEF, MIG, DAV) ");
+                posicio = sc.nextLine();
+            }
+            posicio = posicio.toUpperCase();
+
             int qualitat = rand.nextInt(71) + 30;
 
             Jugador j = new Jugador(nom, cognom, motivacio, data_naixement, sou_anual, dorsal, posicio, qualitat, nomEquip);
@@ -479,17 +484,22 @@ public class Main {
         } else {
             System.out.println("Quants tornejos ha guanyat?");
             int tornejos_guanyats = sc.nextInt();
-            System.out.println("Es seleccionador nacional? (S/N)");
-            boolean seleccionador_nacional = false;
-            while (!opcio.equalsIgnoreCase("S") && !(opcio.equalsIgnoreCase("N"))) {
-                if (sc.nextLine().equalsIgnoreCase("S")) {
+
+
+            String resposta;
+            do {
+                System.out.println("Es seleccionador nacional? (S/N)");
+                resposta = sc.nextLine();
+                if (resposta.equalsIgnoreCase("S")) {
                     seleccionador_nacional = true;
-                } else if (sc.nextLine().equalsIgnoreCase("N")) {
+                    break;
+                } else if (resposta.equalsIgnoreCase("N")) {
                     seleccionador_nacional = false;
+                    break;
                 } else {
                     System.out.println("Aquesta no es una opció valida");
                 }
-            }
+            } while (true);
 
             Entrenador e = new Entrenador(nom, cognom, motivacio, data_naixement, sou_anual, tornejos_guanyats, seleccionador_nacional, nomEquip);
 
@@ -540,7 +550,6 @@ public class Main {
             nom_equip = sc.nextLine();
             existeixEquip = false;
 
-            //Buscar equipo
             for (Equip e : equipsInicials) {
                 if (nom_equip.equalsIgnoreCase(e.getNom_equip())) {
                     System.out.println(e.toString());
@@ -556,7 +565,61 @@ public class Main {
         } while (!existeixEquip);
     }
 
-    private static void disputarNovaLliga() {
+    private static void disputarNovaLliga(ArrayList<Equip> equipsInicials) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Nom de la nova lliga:");
+        String nomLliga = sc.nextLine();
+
+        System.out.println("Quants equips participen?");
+        int numEquips = sc.nextInt();
+        sc.nextLine();
+
+        if (numEquips > equipsInicials.size()) {
+            System.out.println("No hi ha tants equips disponibles.");
+            return;
+        }
+
+        Lliga lliga = new Lliga(nomLliga, numEquips);
+
+        while (lliga.getEquips().size() < numEquips) {
+            System.out.println("Introdueix el nom d'un equip:");
+            String nomEquip = sc.nextLine();
+
+            Equip e = Equip.buscarEquip(equipsInicials, nomEquip);
+
+            if (e == null) {
+                System.out.println("Equip no trobat.");
+                continue;
+            }
+
+            if (lliga.getEquips().contains(e)) {
+                System.out.println("Aquest equip ja està afegit.");
+                continue;
+            }
+
+            lliga.afegirEquip(e);
+            System.out.println("Equip afegit!");
+        }
+
+        for (Equip e : lliga.getEquips()) {
+            e.reiniciarGols();
+        }
+
+        System.out.println("\n--- DISPUTANT LLIGA ---\n");
+
+        ArrayList<Equip> equips = lliga.getEquips();
+
+        for (int i = 0; i < equips.size(); i++) {
+            for (int j = i + 1; j < equips.size(); j++) {
+
+                Partit p = new Partit(equips.get(i), equips.get(j));
+                p.disputar();
+            }
+        }
+
+        System.out.println("\n--- CLASSIFICACIÓ FINAL ---\n");
+        classificacioLligaActual(equips);
     }
 
     private static void entrenarMercat(ArrayList<Persona> personesMercat) {
@@ -565,7 +628,7 @@ public class Main {
         }
     }
 
-    private static void desarDadesEquips(ArrayList<Equip> equipsInicials, ArrayList<Jugador> jugadorsInicials, ArrayList<Entrenador> entrenadorsInicials) {
+    private static void desarDadesEquips(ArrayList<Equip> equipsInicials, ArrayList<Jugador> jugadorsInicials, ArrayList<Entrenador> entrenadorsInicials, ArrayList<Persona> personesMercat) {
 
         try (BufferedWriter bw = new BufferedWriter(new FileWriter("src/Informacio/jugadors_equips.csv"))) {
             for (Jugador j : jugadorsInicials) {
@@ -603,12 +666,46 @@ public class Main {
             e.printStackTrace();
         }
 
+        for (Jugador j : jugadorsInicials) {
+            if (j.getNomEquip().equalsIgnoreCase("") && !personesMercat.contains(j)) {
+                personesMercat.add(j);
+            }
+        }
+
+        for (Entrenador e : entrenadorsInicials) {
+            if (e.getNomEquip().equalsIgnoreCase("") && !personesMercat.contains(e)) {
+                personesMercat.add(e);
+            }
+        }
+
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter("src/Informacio/mercat_fitxatges.csv"))) {
+            for (Persona p : personesMercat) {
+                if (p instanceof Jugador) {
+                    Jugador j = (Jugador) p;
+                    bw.write("J;" + j.getNom_persona() + ";" + j.getCognom() + ";" + j.getMotivacio() + ";" +
+                            j.getData_naixement().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) + ";" +
+                            j.getSou_anual() + ";" + j.getDorsal() + ";" + j.getPosicio() + ";" + j.getQualitat() + ";" +
+                            j.getNomEquip());
+                    bw.newLine();
+                } else if (p instanceof Entrenador) {
+                    Entrenador e = (Entrenador) p;
+                    bw.write("E;" + e.getNom_persona() + ";" + e.getCognom() + ";" + e.getMotivacio() + ";" +
+                            e.getData_naixement().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) + ";" +
+                            e.getSou_anual() + ";" + e.getTornejos_guanyats() + ";" + e.isSeleccionador_nacional() + ";" +
+                            e.getNomEquip());
+                    bw.newLine();
+                }
+            }
+        } catch (IOException ex) {
+            ex.printStackTrace();
+        }
+
         System.out.println("Dades desades correctament!");
     }
 
-    // ESTO ES UNA MIERDA, ARREGLALO LUEGO
-    private static void donarBaixaEquip(ArrayList<Equip> equipsInicials,ArrayList<Persona> personesMercat) {
-            Scanner sc = new Scanner(System.in);
+    private static void donarBaixaEquip(ArrayList<Equip> equipsInicials,ArrayList<Jugador> jugadorsInicials,ArrayList<Entrenador> entrenadorsInicials, ArrayList<Persona> personesMercat) {
+
+        Scanner sc = new Scanner(System.in);
             System.out.println("Introdueix el nom de l'equip a donar de baixa:");
             String nomEquip = sc.nextLine();
 
@@ -629,72 +726,130 @@ public class Main {
 
             if (equipAEliminar != null) {
 
-                for (Jugador j : equipAEliminar.getJugadors()) {
-                    j.setNomEquip("Mercat");
+                ArrayList<Jugador> jugadorsTemp = new ArrayList<>(equipAEliminar.getJugadors());
+
+                for (Jugador j : jugadorsTemp) {
+                    j.setNomEquip("");
                     personesMercat.add(j);
+                    jugadorsInicials.remove(j);
 
-                    String linea = "J;" + j.getNom_persona() + ";" + j.getCognom() + ";" +
-                            j.getData_naixement() + ";" + j.getMotivacio() + ";" +
-                            j.getSou_anual() + ";" + j.getDorsal() + ";" +
-                            j.getPosicio() + ";" + j.getQualitat();
-
-                    try (BufferedWriter bw = new BufferedWriter(new FileWriter("src/Informacio/mercat_fitxatges.csv", true))) {
-                        bw.newLine();
-                        bw.write(linea);
-                    } catch (IOException ex) {
-                        System.out.println("Error escribiendo jugador en mercat.csv: " + ex.getMessage());
-                    }
-                    System.out.println("Jugador " + j.getNom_persona() + " afegit al mercat CSV.");
+                    System.out.println("Jugador " + j.getNom_persona() + " mogut al mercat.");
                 }
 
                 Entrenador en = equipAEliminar.getEntrenador();
                 if (en != null) {
-                    String linea = "E;" + en.getNom_persona() + ";" + en.getCognom() + ";" +
-                            en.getData_naixement() + ";" + en.getSou_anual() + ";" +
-                            en.getTornejos_guanyats() + ";" + en.isSeleccionador_nacional();
-                    try (BufferedWriter bw = new BufferedWriter(new FileWriter("src/Informacio/mercat_fitxatges.csv", true))) {
-                        bw.newLine();
-                        bw.write(linea);
-          }catch (IOException ex) {
-                            System.out.println("Error escribiendo entrenador en mercat.csv: " + ex.getMessage());
-                        }
-                    System.out.println("Entrenador " + en.getNom_persona() + " afegit al mercat CSV.");
-                }
+                    en.setNomEquip("");
+                    personesMercat.add(en);
+                    entrenadorsInicials.remove(en);
 
+                    System.out.println("Entrenador " + en.getNom_persona() + " mogut al mercat.");
+                }
 
                 equipAEliminar.getJugadors().clear();
                 equipAEliminar.setEntrenador(null);
 
                 equipsInicials.remove(equipAEliminar);
+
                 System.out.println("Equip " + nomEquip + " eliminat correctament.");
 
-                try (BufferedWriter bw = new BufferedWriter(new FileWriter("src/Informacio/equips.csv"))) {
-                    for (Equip e : equipsInicials) {
-                        String linea = e.getNom_equip() + ";" +
-                                e.getAny_fundacio() + ";" +
-                                e.getCiutat() + ";" +
-                                (e.getNom_estadi() != null ? e.getNom_estadi() : "") + ";" +
-                                e.getMotivacioEquip() + ";" +
-                                (e.getNom_president() != null ? e.getNom_president() : "");
-                        bw.write(linea);
-                        bw.newLine();
-                    }
-                } catch (IOException ex) {
-                    System.out.println("Error actualizando equips.csv: " + ex.getMessage());
-                }
             } else {
                 System.out.println("No s'ha trobat l'equip o operació cancel·lada.");
             }
         }
 
     private static void modificarPresident(ArrayList<Equip> equipsInicials) {
+        Scanner sc = new Scanner(System.in);
 
+        System.out.println("Introdueix el nom de l'equip del qual vols modificar el president/a:");
+        String nomEquip = sc.nextLine();
+
+        Equip equipSeleccionat = Equip.buscarEquip(equipsInicials, nomEquip);
+
+        if (equipSeleccionat != null) {
+            equipSeleccionat.modificarPresident();
+        } else {
+            System.out.println("No s'ha trobat l'equip \"" + nomEquip + "\".");
+        }
     }
 
-    private static void destituirEntrenador() {
-    }
+    private static void fitxarPersona(ArrayList<Equip> equipsInicials,ArrayList<Jugador> jugadorsInicials,ArrayList<Entrenador> entrenadorsInicials,ArrayList<Persona> personesMercat)  {
 
-    private static void fitxarPersona(ArrayList<Persona> personesMercat) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Vols fitxar un jugador o un entrenador? (J/E)");
+        String tipus = sc.nextLine();
+
+        boolean esJugador = tipus.equalsIgnoreCase("J");
+        boolean esEntrenador = tipus.equalsIgnoreCase("E");
+
+        if (!esJugador && !esEntrenador) {
+            System.out.println("Opció no vàlida.");
+            return;
+        }
+
+        ArrayList<Persona> disponibles = new ArrayList<>();
+
+        System.out.println("Persones disponibles al mercat:");
+        for (Persona p : personesMercat) {
+            if ((esJugador && p instanceof Jugador) ||
+                    (esEntrenador && p instanceof Entrenador)) {
+
+                System.out.println("- " + p.getNom_persona());
+                disponibles.add(p);
+            }
+        }
+
+        if (disponibles.isEmpty()) {
+            System.out.println("No hi ha persones disponibles d'aquest tipus.");
+            return;
+        }
+
+        System.out.println("Qui vols fitxar?");
+        String nomSeleccionat = sc.nextLine();
+
+        Persona seleccionat = null;
+        for (Persona p : disponibles) {
+            if (p.getNom_persona().equalsIgnoreCase(nomSeleccionat)) {
+                seleccionat = p;
+                break;
+            }
+        }
+
+        if (seleccionat == null) {
+            System.out.println("No s'ha trobat la persona.");
+            return;
+        }
+
+        System.out.println("A quin equip el vols afegir?");
+        String nomEquip = sc.nextLine();
+
+        Equip equip = Equip.buscarEquip(equipsInicials, nomEquip);
+        if (equip == null) {
+            System.out.println("No s'ha trobat l'equip.");
+            return;
+        }
+
+        seleccionat.setNomEquip(equip.getNom_equip());
+
+        if (seleccionat instanceof Jugador) {
+            Jugador j = (Jugador) seleccionat;
+            equip.afegirJugador(j);
+            jugadorsInicials.add(j);
+        } else {
+            Entrenador e = (Entrenador) seleccionat;
+
+            if (equip.getEntrenador() != null) {
+                System.out.println("Aquest equip ja té entrenador.");
+                return;
+            }
+
+            equip.setEntrenador(e);
+            entrenadorsInicials.add(e);
+        }
+
+        personesMercat.remove(seleccionat);
+
+        System.out.println("Fitxatge realitzat correctament!");
     }
 
     public static void disputarLliga(ArrayList<Equip> equips) {

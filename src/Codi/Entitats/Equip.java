@@ -250,7 +250,7 @@ public class Equip {
     public void mostrarJugadors() {
         System.out.println("Jugadors de " + nom_equip + ":");
         for (Jugador j : jugadors) {
-            System.out.println(j.nom_persona + " " + j.cognom + " - " + j.getPosicio());
+            System.out.println(j.getNom_persona() + " " + j.getCognom() + " - " + j.getPosicio());
         }
     }
 

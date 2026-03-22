@@ -11,8 +11,23 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.time.LocalDate;
 
+/**
+ * Classe que gestiona el mercat de fitxatges.
+ * Permet llegir els jugadors i entrenadors disponibles per ser fitxats des d'un fitxer CSV.
+ */
 public class Mercat {
 
+    /**
+     * Llegeix el fitxer "mercat_fitxatges.csv" i retorna una llista amb tots els jugadors i entrenadors disponibles al mercat.
+     * <p>
+     * Cada línia del fitxer ha de tenir el següent format:
+     * <ul>
+     *     <li>Jugadors (J): J;Nom;Cognom;DataNaixement;Motivacio;Sou;Dorsal;Posicio;Qualitat</li>
+     *     <li>Entrenadors (E): E;Nom;Cognom;DataNaixement;Motivacio;Sou;TornejosGuanyats;SeleccionadorNacional</li>
+     * </ul>
+     *
+     * @return ArrayList de Persona amb tots els jugadors i entrenadors disponibles al mercat.
+     */
     public static ArrayList<Persona> llegirMercat() {
         String nomEquip = "";
 

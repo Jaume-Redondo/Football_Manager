@@ -4,6 +4,10 @@ import Codi.Entitats.Equip;
 
 import java.util.Random;
 
+/**
+ * Classe que representa un partit de futbol entre dos equips.
+ * Gestiona els gols i actualitza els punts i estadístiques dels equips participants.
+ */
 public class Partit {
     private Equip equipLocal;
     private Equip equipVisitant;
@@ -26,11 +30,25 @@ public class Partit {
         this.golsVisitant = golsVisitant;
     }
 
+    /**
+     * Constructor que crea un partit amb l'equip local i l'equip visitant.
+     *
+     * @param equipLocal    Equip que juga com a local.
+     * @param equipVisitant Equip que juga com a visitant.
+     */
     public Partit(Equip equipLocal, Equip equipVisitant) {
         this.equipLocal = equipLocal;
         this.equipVisitant = equipVisitant;
 
     }
+
+    /**
+     * Simula el partit entre els dos equips.
+     * Calcula la força de cada equip combinant la qualitat dels jugadors i la motivació de l'equip.
+     * Assigna els gols a cada equip de manera aleatòria en funció de la força relativa.
+     * Actualitza els punts i els gols a favor i en contra dels equips.
+     * Mostra el resultat del partit per consola.
+     */
     public void disputar() {
         Random rand = new Random();
 

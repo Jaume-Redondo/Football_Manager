@@ -2,6 +2,12 @@ package Codi.Entitats;
 
 import java.time.LocalDate;
 
+/**
+ * Classe base que representa una persona dins del sistema.
+ * Pot ser un jugador o un entrenador.
+ * Conté informació bàsica com nom, cognom, data de naixement, motivació,
+ * sou anual i el nom de l'equip al qual està assignat.
+ */
 public class Persona {
     protected String nom_persona;
     protected String cognom;
@@ -10,9 +16,22 @@ public class Persona {
     protected int sou_anual;
     protected String nomEquip;
 
+    /**
+     * Constructor per defecte de la classe Persona.
+     */
     public Persona() {
     }
 
+    /**
+     * Constructor que inicialitza tots els atributs d'una persona.
+     *
+     * @param nom_persona Nom de la persona.
+     * @param cognom Cognom de la persona.
+     * @param motivacio Valor de motivació de la persona (0-100).
+     * @param data_naixement Data de naixement de la persona.
+     * @param sou_anual Sou anual de la persona.
+     * @param nomEquip Nom de l'equip al qual està assignada la persona.
+     */
     public Persona(String nom_persona, String cognom, int motivacio, LocalDate data_naixement, int sou_anual, String nomEquip) {
         this.nom_persona = nom_persona;
         this.cognom = cognom;
@@ -70,6 +89,12 @@ public class Persona {
         this.nomEquip = nomEquip;
     }
 
+    /**
+     * Mètode que simula una sessió d'entrenament per a la persona.
+     * <p>
+     * Aquest mètode està pensat per ser sobreescrit per les subclasses (Jugador i Entrenador)
+     * i definir com afecta l'entrenament a motivació, posició o sou.
+     */
     public void entrenar() {
     }
 

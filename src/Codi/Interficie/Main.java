@@ -20,7 +20,19 @@ import java.util.Scanner;
 
 import static Codi.Entitats.Equip.destituirEntrenador;
 
+/**
+ * Classe principal del programa Politècnics Football Manager.
+ * Gestiona el menú principal, la càrrega de dades i les operacions
+ * entre equips, jugadors i entrenadors.
+ * * @author Jaume Redondo - Marc Diaz
+ * @version 1.0
+ */
 public class Main {
+
+    /**
+     * Punt d'entrada del programa. Inicialitza les dades des dels fitxers
+     * i gestiona el bucle principal segons el tipus d'usuari (admin o gestor).
+     */
     public static void main(String[] args) throws IOException {
 
         ArrayList<Equip> equipsInicials = Equip.carregarEquips();
@@ -122,6 +134,11 @@ public class Main {
     }
 
 
+    /**
+     * Permet moure un jugador d'un equip a un altre de la lliga.
+     * * @param equipsInicials Llista de tots els equips disponibles.
+     * @param jugadorsInicials Llista de tots els jugadors del sistema.
+     */
     private static void transferirJugador(ArrayList<Equip> equipsInicials, ArrayList<Jugador> jugadorsInicials) {
         Scanner sc = new Scanner(System.in);
         System.out.println("De quin equip és el jugador que vols transferir?");
@@ -197,6 +214,11 @@ public class Main {
         } while (!existeixEquip);
     }
 
+    /**
+     * Pregunta a l'usuari quin tipus d'accés vol (admin o gestor).
+     * * @param login Cadena buida per omplir.
+     * @return El tipus de login escollit ("admin" o "gestor").
+     */
     private static String tipusLogin(String login) {
         Scanner sc = new Scanner(System.in);
         System.out.println("Hola! Escull que tipus d'usuaris vols (admin o gestor)");
@@ -209,6 +231,10 @@ public class Main {
         }
     }
 
+    /**
+     * Mostra per pantalla les opcions del menú principal segons el rol de l'usuari.
+     * * @param login El rol de l'usuari actual.
+     */
     private static void menu(String login) {
         System.out.println("Menú inicial:");
         System.out.println("-------------------------------------------------------");
@@ -240,6 +266,9 @@ public class Main {
         System.out.println("Escull una opcio pel seu número ");
     }
 
+    /**
+     * Mostra el submenú específic per a la gestió d'un equip (Manager).
+     */
     private static void submenuManager() {
         System.out.println("Team Manager:");
         System.out.println("-------------------------------------------------------");
@@ -252,6 +281,10 @@ public class Main {
         System.out.println("Escull una opcio pel seu número ");
     }
 
+    /**
+     * Mostra la taula de classificació ordenada per punts i diferència de gols.
+     * * @param equips La llista d'equips a classificar.
+     */
     private static void classificacioLligaActual(ArrayList<Equip> equips) {
         // Ordenar por puntos descendentes, si empate por goles a favor - goles en contra
         equips.sort((e1, e2) -> {
@@ -271,6 +304,10 @@ public class Main {
         }
     }
 
+    /**
+     * Formulari per crear un nou equip i afegir-lo a la llista global.
+     * * @param equips Llista on s'afegirà el nou equip.
+     */
     private static void altaEquip(ArrayList<Equip> equips) {
         Scanner sc = new Scanner(System.in);
         String nom_equip;
@@ -354,6 +391,10 @@ public class Main {
         System.out.println("Equip creat correctament! \n");
     }
 
+    /**
+     * Crea un nou Jugador o Entrenador, el guarda al mercat i l'escriu al fitxer CSV.
+     * * @param personesMercat Llista de persones que no tenen equip.
+     */
     private static void altaPersona(ArrayList<Persona> personesMercat) {
 
         Scanner sc = new Scanner(System.in);
@@ -515,6 +556,11 @@ public class Main {
         }
     }
 
+    /**
+     * Busca i mostra la informació detallada d'un jugador d'un equip concret.
+     * * @param equipsInicials Llista d'equips per buscar.
+     * @param jugadorsInicials Llista de jugadors per obtenir les dades.
+     */
     private static void consultarDadesJugador(ArrayList<Equip> equipsInicials, ArrayList<Jugador> jugadorsInicials) {
         Scanner sc = new Scanner(System.in);
 
@@ -540,6 +586,10 @@ public class Main {
         System.out.println("\n");
     }
 
+    /**
+     * Mostra tota la informació d'un equip (estadi, president, etc.).
+     * * @param equipsInicials Llista d'equips on buscar.
+     */
     private static void consultarDadesEquips(ArrayList<Equip> equipsInicials) {
         Scanner sc = new Scanner(System.in);
         String nom_equip;
@@ -565,6 +615,10 @@ public class Main {
         } while (!existeixEquip);
     }
 
+    /**
+     * Crea una nova lliga, afegeix equips i simula tots els partits entre ells.
+     * * @param equipsInicials Equips disponibles per participar-hi.
+     */
     private static void disputarNovaLliga(ArrayList<Equip> equipsInicials) {
         Scanner sc = new Scanner(System.in);
 
@@ -622,12 +676,23 @@ public class Main {
         classificacioLligaActual(equips);
     }
 
+    /**
+     * Millora les estadístiques de les persones que estan al mercat de fitxatges.
+     * * @param personesMercat Llista de persones lliures.
+     */
     private static void entrenarMercat(ArrayList<Persona> personesMercat) {
         for (Persona p : personesMercat) {
             p.entrenar();
         }
     }
 
+    /**
+     * Guarda l'estat actual de jugadors, entrenadors, equips i mercat als fitxers CSV corresponents.
+     * * @param equipsInicials Llista d'equips.
+     * @param jugadorsInicials Llista de jugadors.
+     * @param entrenadorsInicials Llista d'entrenadors.
+     * @param personesMercat Llista de persones al mercat.
+     */
     private static void desarDadesEquips(ArrayList<Equip> equipsInicials, ArrayList<Jugador> jugadorsInicials, ArrayList<Entrenador> entrenadorsInicials, ArrayList<Persona> personesMercat) {
 
         try (BufferedWriter bw = new BufferedWriter(new FileWriter("src/Informacio/jugadors_equips.csv"))) {
@@ -703,6 +768,13 @@ public class Main {
         System.out.println("Dades desades correctament!");
     }
 
+    /**
+     * Elimina un equip del sistema i mou tots els seus integrants al mercat de fitxatges.
+     * * @param equipsInicials Llista d'equips.
+     * @param jugadorsInicials Llista de jugadors.
+     * @param entrenadorsInicials Llista d'entrenadors.
+     * @param personesMercat Llista del mercat on aniran els membres de l'equip eliminat.
+     */
     private static void donarBaixaEquip(ArrayList<Equip> equipsInicials,ArrayList<Jugador> jugadorsInicials,ArrayList<Entrenador> entrenadorsInicials, ArrayList<Persona> personesMercat) {
 
         Scanner sc = new Scanner(System.in);
@@ -757,6 +829,10 @@ public class Main {
             }
         }
 
+    /**
+     * Permet canviar el nom del president d'un equip seleccionat.
+     * * @param equipsInicials Llista d'equips.
+     */
     private static void modificarPresident(ArrayList<Equip> equipsInicials) {
         Scanner sc = new Scanner(System.in);
 
@@ -772,6 +848,13 @@ public class Main {
         }
     }
 
+    /**
+     * Gestiona el procés de fitxar algú del mercat per incorporar-lo a un equip.
+     * * @param equipsInicials Llista d'equips.
+     * @param jugadorsInicials Llista de jugadors.
+     * @param entrenadorsInicials Llista d'entrenadors.
+     * @param personesMercat Llista del mercat d'on sortirà la persona.
+     */
     private static void fitxarPersona(ArrayList<Equip> equipsInicials,ArrayList<Jugador> jugadorsInicials,ArrayList<Entrenador> entrenadorsInicials,ArrayList<Persona> personesMercat)  {
 
         Scanner sc = new Scanner(System.in);
@@ -852,6 +935,10 @@ public class Main {
         System.out.println("Fitxatge realitzat correctament!");
     }
 
+    /**
+     * Simula la disputa d'una lliga completa amb els equips que ja tenen dades carregades.
+     * * @param equipsInicials Llista d'equips que jugaran els partits.
+     */
     public static void disputarLliga(ArrayList<Equip> equips) {
         for (int i = 0; i < equips.size(); i++) {
             for (int j = i + 1; j < equips.size(); j++) {

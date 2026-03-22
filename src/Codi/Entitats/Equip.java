@@ -6,51 +6,64 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+/**
+ * Classe abstracta que defineix les dades bàsiques d'una persona al sistema (nom, edat, sou).
+ * Serveix de base per a Jugadors i Entrenadors.
+ */
+
 public class Equip {
     private String nom_equip;
+
     private int any_fundacio;
+
     private String ciutat;
+
     private String nom_estadi;
+
     private String nom_president;
+
     private int qualitatEquip;
+
     private int motivacioEquip;
+
     private int punts;
+
     private int golsFavor;
+
     private int golsContra;
 
-
     private ArrayList<Jugador> jugadors;
+
     private Entrenador entrenador;
 
-    public ArrayList<Jugador> getJugadors() {
-        return jugadors;
-    }
-
-    public void setJugadors(ArrayList<Jugador> jugadors) {
-        this.jugadors = jugadors;
-    }
-
-    public Entrenador getEntrenador() {
-        return entrenador;
-    }
-
-    public void setEntrenador(Entrenador entrenador) {
-        this.entrenador = entrenador;
-    }
-
+    /**
+     * Constructor per defecte. Inicialitza la llista de jugadors i un entrenador buit.
+     */
     public Equip() {
         this.jugadors = new ArrayList<>();
         this.entrenador = new Entrenador();
     }
 
+    /**
+     * Constructor amb nom, any de fundació i ciutat.
+     * @param nom_equip Nom de l'equip
+     * @param any_fundacio Any de fundació
+     * @param ciutat Ciutat del club
+     */
     public Equip(String nom_equip, int any_fundacio, String ciutat) {
         this(nom_equip, any_fundacio, ciutat, null, null);
     }
 
+    /**
+     * Constructor amb nom, any de fundació, ciutat i nom de l'estadi.
+     */
     public Equip(String nom_equip, int any_fundacio, String ciutat, String nom_estadi) {
         this(nom_equip, any_fundacio, ciutat, nom_estadi, null);
     }
 
+    /**
+     * Constructor complet amb nom, any, ciutat, estadi i president.
+     */
     public Equip(String nom_equip, int any_fundacio, String ciutat, String nom_estadi, String nom_president) {
         this.nom_equip = nom_equip;
         this.any_fundacio = any_fundacio;
@@ -59,6 +72,10 @@ public class Equip {
         this.nom_president = nom_president;
     }
 
+    /**
+     * Constructor amb nom, any, ciutat, estadi, motivació i president.
+     * Inicialitza la llista de jugadors i l'entrenador.
+     */
     public Equip(String nom_equip, int any_fundacio, String ciutat, String nom_estadi, int motivacio, String nom_president) {
         this.nom_equip = nom_equip;
         this.any_fundacio = any_fundacio;
@@ -69,6 +86,14 @@ public class Equip {
         jugadors = new ArrayList<>();
         entrenador = new Entrenador();
     }
+
+    public ArrayList<Jugador> getJugadors() { return jugadors; }
+
+    public void setJugadors(ArrayList<Jugador> jugadors) { this.jugadors = jugadors; }
+
+    public Entrenador getEntrenador() { return entrenador; }
+
+    public void setEntrenador(Entrenador entrenador) { this.entrenador = entrenador; }
 
     public String getNom_equip() {
         return nom_equip;
@@ -110,7 +135,6 @@ public class Equip {
         this.nom_president = nom_president;
     }
 
-
     public int getQualitatEquip() {
         return qualitatEquip;
     }
@@ -151,6 +175,10 @@ public class Equip {
         this.golsContra = golsContra;
     }
 
+    /**
+     * Calcula la qualitat mitjana de l'equip a partir dels jugadors.
+     * @return mitjana de la qualitat dels jugadors, 0 si no hi ha jugadors.
+     */
     public double qualitatEquip() {
         if (jugadors.isEmpty()) return 0;
         double mitjana = 0;
@@ -160,6 +188,10 @@ public class Equip {
         return mitjana / jugadors.size();
     }
 
+    /**
+     * Calcula la motivació mitjana de l'equip a partir dels jugadors.
+     * @return mitjana de la motivació dels jugadors, 0 si no hi ha jugadors.
+     */
     public double motivacioEquip() {
         if (jugadors.isEmpty()) return 0;
         double mitjana = 0;
@@ -169,12 +201,18 @@ public class Equip {
         return mitjana / jugadors.size();
     }
 
+    /**
+     * Reinicia els punts i els gols de l'equip.
+     */
     public void reiniciarGols() {
         punts=0;
         golsFavor=0;
         golsContra=0;
     }
 
+    /**
+     * Permet modificar el president de l'equip a través de la consola.
+     */
     public void modificarPresident() {
         Scanner sc = new Scanner(System.in);
         System.out.println("Com es diu el nou president/a de l'equip?");
@@ -200,6 +238,12 @@ public class Equip {
         }
     }
 
+    /**
+     * Destitueix l'entrenador d'un equip i l'afegeix al mercat de fitxatges.
+     * @param equipsInicials Llista amb tots els equips.
+     * @param entrenadorsInicials Llista amb tots els entrenadors.
+     * @param personesMercat Llista amb totes les persones disponibles al mercat.
+     */
     public static void destituirEntrenador(ArrayList<Equip> equipsInicials, ArrayList<Entrenador> entrenadorsInicials, ArrayList<Persona> personesMercat) {
         Scanner sc = new Scanner(System.in);
 
@@ -239,21 +283,27 @@ public class Equip {
         System.out.println("Entrenador/a " + entrenador.getNom_persona() + " destituït/da correctament i afegit/da al mercat de fitxatges.");
     }
 
+    /**
+     * Afegeix un jugador a l'equip.
+     * @param jugador Jugador a afegir.
+     */
     public void afegirJugador(Jugador jugador) {
         jugadors.add(jugador);
     }
 
+    /**
+     * Afegeix un entrenador a l'equip.
+     * @param entrenador Entrenador a assignar.
+     */
     public void afegirEntrenador(Entrenador entrenador) {
         this.entrenador= entrenador;
     }
 
-    public void mostrarJugadors() {
-        System.out.println("Jugadors de " + nom_equip + ":");
-        for (Jugador j : jugadors) {
-            System.out.println(j.getNom_persona() + " " + j.getCognom() + " - " + j.getPosicio());
-        }
-    }
-
+    /**
+     * Carrega els equips des d'un fitxer CSV.
+     * @return llista d'equips carregats.
+     * @throws IOException si hi ha un error en la lectura.
+     */
     public static ArrayList<Equip> carregarEquips() throws IOException {
         BufferedReader br = new BufferedReader(new FileReader("src/Informacio/equips.csv"));
         ArrayList<Equip> equips = new ArrayList<>();
@@ -268,6 +318,11 @@ public class Equip {
         return equips;
     }
 
+    /**
+     * Carrega els jugadors des d'un fitxer CSV.
+     * @return llista de jugadors carregats.
+     * @throws IOException si hi ha un error en la lectura.
+     */
     public static ArrayList<Jugador> carregarJugadors() throws IOException {
         BufferedReader br = new BufferedReader(new FileReader("src/Informacio/jugadors_equips.csv"));
         ArrayList<Jugador> jugadors = new ArrayList<>();
@@ -286,6 +341,11 @@ public class Equip {
         return jugadors;
     }
 
+    /**
+     * Carrega els entrenadors des d'un fitxer CSV.
+     * @return llista d'entrenadors carregats.
+     * @throws IOException si hi ha un error en la lectura.
+     */
     public static ArrayList<Entrenador> carregarEntrenadors() throws IOException {
         BufferedReader br = new BufferedReader(new FileReader("src/Informacio/entrenadors_equips.csv"));
         ArrayList<Entrenador> entrenadors = new ArrayList<>();
@@ -303,6 +363,13 @@ public class Equip {
         return entrenadors;
     }
 
+    /**
+     * Assigna els jugadors als seus respectius equips a partir del fitxer CSV.
+     * @param jugadors Llista on es guardaran els jugadors.
+     * @param equips Llista d'equips existents.
+     * @param fitxerJugadors Fitxer CSV amb la informació dels jugadors.
+     * @throws IOException si hi ha un error en la lectura.
+     */
     public static void afegirJugadorsEquips(ArrayList<Jugador> jugadors, ArrayList<Equip> equips, String fitxerJugadors) throws IOException {
         jugadors.clear();
 
@@ -345,6 +412,13 @@ public class Equip {
         br.close();
     }
 
+    /**
+     * Assigna els entrenadors als seus respectius equips a partir del fitxer CSV.
+     * @param entrenadors Llista on es guardaran els entrenadors.
+     * @param equips Llista d'equips existents.
+     * @param fitxerEntrenadors Fitxer CSV amb la informació dels entrenadors.
+     * @throws IOException si hi ha un error en la lectura.
+     */
     public static void afegirEntrenadorsEquips(ArrayList<Entrenador> entrenadors, ArrayList<Equip> equips, String fitxerEntrenadors) throws IOException {
         entrenadors.clear();
 
@@ -386,10 +460,16 @@ public class Equip {
         br.close();
     }
 
+    /**
+     * Retorna el nom del fitxer CSV amb els jugadors.
+     */
     public static String obtenirFitxerJugadors() {
         return "src/Informacio/jugadors_equips.csv";
     }
 
+    /**
+     * Retorna el nom del fitxer CSV amb els entrenadors.
+     */
     public static String obtenirFitxerEntrenadors() {
         return "src/Informacio/entrenadors_equips.csv";
     }
@@ -415,6 +495,13 @@ public class Equip {
         return sb.toString();
     }
 
+    /**
+     * Busca un equip dins d'una llista per nom.
+     * @param equips Llista d'equips
+     * @param nom_equip Nom de l'equip a cercar
+     * @return Equip si existeix, null si no
+     */
+
     public static Equip buscarEquip(ArrayList<Equip> equips, String nom_equip) {
 
         for (Equip e : equips) {
@@ -425,6 +512,12 @@ public class Equip {
         }
         return null;
     }
+
+    /**
+     * Permet que l'usuari seleccioni un equip existent per consola.
+     * @param equips Llista d'equips
+     * @return Equip seleccionat
+     */
 
     public static Equip equipJugador(ArrayList<Equip> equips) {
         Scanner sc = new Scanner(System.in);
@@ -441,6 +534,5 @@ public class Equip {
 
         return equipBuscat;
     }
-
 
 }

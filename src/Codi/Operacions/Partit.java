@@ -5,7 +5,7 @@ import Codi.Entitats.Equip;
 import java.util.Random;
 
 // hola
-
+// Adios
 /**
  * Classe que representa un partit de futbol entre dos equips.
  * Gestiona els gols i actualitza els punts i estadístiques dels equips participants.

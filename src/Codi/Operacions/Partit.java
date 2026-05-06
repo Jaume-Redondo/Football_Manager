@@ -4,6 +4,8 @@ import Codi.Entitats.Equip;
 
 import java.util.Random;
 
+// hola
+
 /**
  * Classe que representa un partit de futbol entre dos equips.
  * Gestiona els gols i actualitza els punts i estadístiques dels equips participants.
@@ -12,6 +14,7 @@ public class Partit {
     private Equip equipLocal;
     private Equip equipVisitant;
     private int golsLocal;
+
     private int golsVisitant;
 
     public int getGolsLocal() {
